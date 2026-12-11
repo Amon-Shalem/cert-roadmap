@@ -40,6 +40,7 @@
     $('nav[data-view="res"]').innerHTML = S.navLinks(res.nav.concat([log.nav]));
     $('nav[data-view="term"]').innerHTML = S.navLinks(term.nav.concat([log.nav]));
     labelTables();
+    if (S.decorate) S.decorate();
   }
 
   addEventListener('hashchange', route);

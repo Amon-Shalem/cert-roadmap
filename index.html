@@ -3,25 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>資安證照路線圖</title>
 <meta name="description" content="一份依難度排序的國際資安證照路線圖，從 Security+、CCNA 打底，再分應用程式安全、攻擊、防禦、管理四條分支。以顏色標示難度的路線圖、建議時程、證照總覽表、版本切換日期與資料來源。另有學習資源分頁，依證照列出官方教材、課程、實作環境、官方樣題與模擬考，並標示免費或付費；入門的網路基礎、Security+、CCNA 附建議讀書順序、子網路切割練習、Packet Tracer 與 Wireshark 等免費工具。類似學習路徑、證照地圖、讀書資源或考古題替代。另有英文名詞分頁，整理各證照常見英文術語與中文譯名。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Serif+TC:wght@500;600&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <script src="js/util.js" defer></script>
 <script src="js/roadmap.js" defer></script>
 <script src="js/resources.js" defer></script>
 <script src="js/terms.js" defer></script>
 <script src="js/changelog.js" defer></script>
+<script src="js/art.js" defer></script>
 <script src="js/app.js" defer></script>
 </head>
 <body>
 <header class="band">
 <div class="wrap">
+<div class="hero">
+<div>
 <h1>資安證照路線圖</h1>
 <p class="lead">給 Java 開發者、網路知識還在 IP 與 VPN 程度的人：先用約 8 個月拿下 Security+ 與 CCNA，再走最能用上開發背景的應用程式安全分支。每張證照都有國際公信力，顏色代表難度。</p>
 <p class="meta">最後更新：2026 年 12 月 11 日。考試版本與價格會變動，這頁會持續更新。</p>
+</div>
+<div class="hero-art" aria-hidden="true"></div>
+</div>
 <nav class="tabs" aria-label="分頁"><a href="#roadmap" data-tab="map">路線圖</a><a href="#resources" data-tab="res">學習資源</a><a href="#terms" data-tab="term">英文名詞</a></nav>
 <div id="roadmap" data-view="map"></div>
 </div>

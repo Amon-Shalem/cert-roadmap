@@ -14,6 +14,7 @@ js/roadmap.js       「路線圖」分頁的顯示邏輯
 js/resources.js     「學習資源」分頁的顯示邏輯
 js/terms.js         「英文名詞」分頁的顯示邏輯
 js/changelog.js     頁尾的更新紀錄
+js/art.js           手繪風插圖（SVG），以及把插圖放進頁面的程式
 js/app.js           載入 JSON、畫出內容、處理分頁切換（網址的 #錨點）
 data/roadmap.json   路線圖、證照總覽（certifications）與各章節
 data/resources.json 學習資源
