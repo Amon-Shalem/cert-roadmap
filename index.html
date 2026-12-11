@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>資安證照路線圖</title>
-<meta name="description" content="一份依難度排序的國際資安證照路線圖，從 Security+、CCNA 打底，再分應用程式安全、攻擊、防禦、管理四條分支。以顏色標示難度的路線圖、建議時程、證照總覽表、版本切換日期與資料來源。另有學習資源分頁，依證照列出官方教材、課程、實作環境、官方樣題與模擬考，並標示免費或付費；入門的網路基礎、Security+、CCNA 附建議讀書順序、子網路切割練習、Packet Tracer 與 Wireshark 等免費工具。類似學習路徑、證照地圖、讀書資源或考古題替代。">
+<meta name="description" content="一份依難度排序的國際資安證照路線圖，從 Security+、CCNA 打底，再分應用程式安全、攻擊、防禦、管理四條分支。以顏色標示難度的路線圖、建議時程、證照總覽表、版本切換日期與資料來源。另有學習資源分頁，依證照列出官方教材、課程、實作環境、官方樣題與模擬考，並標示免費或付費；入門的網路基礎、Security+、CCNA 附建議讀書順序、子網路切割練習、Packet Tracer 與 Wireshark 等免費工具。類似學習路徑、證照地圖、讀書資源或考古題替代。另有英文名詞分頁，整理各證照常見英文術語與中文譯名。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -74,10 +74,18 @@ td.num{white-space:nowrap}
 .tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
 .tabs a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border:1px solid var(--line);border-radius:10px;min-height:44px;display:flex;align-items:center}
 .tabs a[aria-current=page]{background:var(--d3);border-color:var(--d3);color:#1b1a05}
-[data-view=res]{display:none}
+[data-view=res],[data-view=term]{display:none}
 body[data-show=res] [data-view=res]{display:block}
 body[data-show=res] nav[data-view=res]{display:flex}
 body[data-show=res] [data-view=map]{display:none}
+body[data-show=term] [data-view=term]{display:block}
+body[data-show=term] nav[data-view=term]{display:flex}
+body[data-show=term] [data-view=map]{display:none}
+.terms{margin-top:18px}
+.terms h4{font-size:15px;color:var(--d3);font-weight:700;margin:20px 0 2px}
+.terms td:first-child{width:16em}
+.terms td:nth-child(2){width:11em}
+.full{display:block;font-size:13px;color:var(--soft);font-weight:400;line-height:1.4;margin-top:2px}
 .why{border-left:4px solid var(--d4);background:var(--panel);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}
 .why h3{margin-top:0}
 .why p{margin:0;color:var(--soft)}
@@ -119,7 +127,7 @@ table{font-size:13px}
 <h1>資安證照路線圖</h1>
 <p class="lead">給 Java 開發者、網路知識還在 IP 與 VPN 程度的人：先用約 8 個月拿下 Security+ 與 CCNA，再走最能用上開發背景的應用程式安全分支。每張證照都有國際公信力，顏色代表難度。</p>
 <p class="meta">最後更新：2026 年 12 月 11 日。考試版本與價格會變動，這頁會持續更新。</p>
-<nav class="tabs" aria-label="分頁"><a href="#roadmap" data-tab="map">路線圖</a><a href="#resources" data-tab="res">學習資源</a></nav>
+<nav class="tabs" aria-label="分頁"><a href="#roadmap" data-tab="map">路線圖</a><a href="#resources" data-tab="res">學習資源</a><a href="#terms" data-tab="term">英文名詞</a></nav>
 
 <div id="roadmap" data-view="map">
 
@@ -173,6 +181,9 @@ table{font-size:13px}
 </nav>
 <nav class="nav" aria-label="學習資源章節" data-view="res">
 <a href="#res-why">為什麼沒有真題</a><a href="#res-net">網路基礎</a><a href="#res-secplus">Security+</a><a href="#res-ccna">CCNA</a><a href="#res-bscp">BSCP</a><a href="#res-oswe">OSWE</a><a href="#res-csslp">CSSLP</a><a href="#res-attack">攻擊</a><a href="#res-defense">防禦</a><a href="#res-mgmt">管理</a><a href="#log">更新紀錄</a>
+</nav>
+<nav class="nav" aria-label="英文名詞章節" data-view="term">
+<a href="#t-net">網路基礎</a><a href="#t-secplus">Security+</a><a href="#t-ccna">CCNA</a><a href="#t-appsec">應用程式安全</a><a href="#t-attack">攻擊</a><a href="#t-defense">防禦</a><a href="#t-mgmt">管理</a><a href="#log">更新紀錄</a>
 </nav>
 
 <main data-view="map">
@@ -508,10 +519,288 @@ table{font-size:13px}
 </section>
 
 
+<section class="band" id="terms" data-view="term">
+<div class="wrap">
+<h2>英文名詞認識</h2>
+<p>這些考試都只有英文版，題目和教材用的都是英文術語。先從入門三關最常見的名詞開始，再到進階分支。每個名詞附上縮寫全名、常見中文譯名和一句話說明，順序由基礎到進階。</p>
+<p class="note">中文譯名以台灣常見用法為主，同一個名詞可能有不同譯法；考試時看到的一律是英文。說明是我用白話寫的簡介，細節以各證照的官方考試大綱為準。</p>
+<h3 class="group">入門三關：最先用到的名詞</h3>
+<div class="card terms" id="t-net"><h3>網路基礎（Network+ 範圍，第 1 個月）</h3>
+<p class="note">這些字幾乎每張證照都會用到，Security+ 和 CCNA 都預設你已經會。</p>
+<h4>模型與傳輸</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>OSI model</b><span class="full">Open Systems Interconnection model</span></td><td>OSI 七層模型</td><td>把網路通訊分成七層的參考模型，從實體層到應用層，排錯時用來定位問題在哪一層。</td></tr>
+<tr><td><b>TCP/IP model</b></td><td>TCP/IP 模型</td><td>實際網路使用的四層模型：網路存取、網際網路、傳輸、應用。</td></tr>
+<tr><td><b>Encapsulation</b></td><td>封裝</td><td>資料往下層傳時，每一層在前面加上自己的標頭。</td></tr>
+<tr><td><b>PDU</b><span class="full">Protocol Data Unit</span></td><td>協定資料單元</td><td>每層資料的稱呼：第 2 層叫 frame（訊框）、第 3 層叫 packet（封包）、第 4 層叫 segment（區段）。</td></tr>
+<tr><td><b>TCP</b><span class="full">Transmission Control Protocol</span></td><td>傳輸控制協定</td><td>要先建立連線、會確認收到與重送的可靠傳輸，HTTP 和 SSH 都用它。</td></tr>
+<tr><td><b>UDP</b><span class="full">User Datagram Protocol</span></td><td>使用者資料包協定</td><td>不建立連線、不重送，速度快，DNS 查詢和影音串流常用。</td></tr>
+<tr><td><b>Three-way handshake</b></td><td>三方交握</td><td>TCP 建立連線的 SYN、SYN-ACK、ACK 三個步驟。</td></tr>
+<tr><td><b>Port</b></td><td>連接埠</td><td>用 0 到 65535 的號碼區分同一台主機上的服務，例如 HTTPS 是 443。</td></tr>
+</tbody></table></div>
+<h4>位址與子網路</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>IP address</b><span class="full">Internet Protocol address</span></td><td>IP 位址</td><td>第 3 層的邏輯位址，IPv4 是 32 位元，IPv6 是 128 位元。</td></tr>
+<tr><td><b>MAC address</b><span class="full">Media Access Control address</span></td><td>MAC 位址、實體位址</td><td>網卡的 48 位元第 2 層位址，只在同一個區域網路內使用。</td></tr>
+<tr><td><b>Subnet mask</b></td><td>子網路遮罩</td><td>標出 IP 位址中哪幾位元是網路部分，例如 255.255.255.0。</td></tr>
+<tr><td><b>CIDR</b><span class="full">Classless Inter-Domain Routing</span></td><td>無類別網域間路由</td><td>用斜線寫法表示網路大小，例如 /24 代表前 24 位元是網路部分。</td></tr>
+<tr><td><b>Subnetting</b></td><td>子網路切割</td><td>把一個網路切成多個較小的網路，CCNA 要能心算。</td></tr>
+<tr><td><b>Default gateway</b></td><td>預設閘道</td><td>主機要送到其他網路的封包，先交給的那台路由器。</td></tr>
+<tr><td><b>Private IP address</b></td><td>私有 IP 位址</td><td>RFC 1918 保留給內部網路的位址段，例如 10.0.0.0/8、192.168.0.0/16，不能直接上網際網路。</td></tr>
+<tr><td><b>Unicast / Broadcast / Multicast</b></td><td>單播／廣播／多播</td><td>送給一台、送給同網段所有主機、送給一群訂閱的主機。</td></tr>
+<tr><td><b>Loopback</b></td><td>迴路位址</td><td>主機指向自己的位址，IPv4 是 127.0.0.1。</td></tr>
+</tbody></table></div>
+<h4>常見網路服務</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>DNS</b><span class="full">Domain Name System</span></td><td>網域名稱系統</td><td>把網域名稱轉成 IP 位址的服務。</td></tr>
+<tr><td><b>DHCP</b><span class="full">Dynamic Host Configuration Protocol</span></td><td>動態主機設定協定</td><td>自動分配 IP 位址、遮罩、閘道和 DNS 給主機。</td></tr>
+<tr><td><b>NAT</b><span class="full">Network Address Translation</span></td><td>網路位址轉譯</td><td>把內部私有位址換成公有位址再送出，家用路由器都在做這件事。</td></tr>
+<tr><td><b>ARP</b><span class="full">Address Resolution Protocol</span></td><td>位址解析協定</td><td>在區域網路內用 IP 位址查出對方的 MAC 位址。</td></tr>
+<tr><td><b>ICMP</b><span class="full">Internet Control Message Protocol</span></td><td>網際網路控制訊息協定</td><td>傳送錯誤與診斷訊息，ping 和 traceroute 都靠它。</td></tr>
+<tr><td><b>NTP</b><span class="full">Network Time Protocol</span></td><td>網路時間協定</td><td>同步設備時間，日誌和憑證驗證都要時間正確。</td></tr>
+<tr><td><b>SSH</b><span class="full">Secure Shell</span></td><td>安全殼層</td><td>加密的遠端登入協定，取代明文的 Telnet，預設連接埠 22。</td></tr>
+<tr><td><b>TLS</b><span class="full">Transport Layer Security</span></td><td>傳輸層安全性</td><td>HTTPS 背後的加密協定，SSL 的後繼者。</td></tr>
+<tr><td><b>SNMP</b><span class="full">Simple Network Management Protocol</span></td><td>簡易網路管理協定</td><td>集中監控與管理網路設備狀態。</td></tr>
+<tr><td><b>Syslog</b></td><td>系統日誌協定</td><td>把設備的日誌訊息送到集中的日誌伺服器。</td></tr>
+</tbody></table></div>
+<h4>設備與效能</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Router</b></td><td>路由器</td><td>在不同網路之間轉送封包，看的是 IP 位址。</td></tr>
+<tr><td><b>Switch</b></td><td>交換器</td><td>在同一個區域網路內轉送訊框，看的是 MAC 位址。</td></tr>
+<tr><td><b>Firewall</b></td><td>防火牆</td><td>依規則允許或阻擋流量的設備或軟體。</td></tr>
+<tr><td><b>Access point (AP)</b></td><td>無線基地台</td><td>讓無線裝置連上有線網路的設備。</td></tr>
+<tr><td><b>LAN / WAN</b><span class="full">Local Area Network / Wide Area Network</span></td><td>區域網路／廣域網路</td><td>一棟建築內的網路，以及連接各地據點的網路。</td></tr>
+<tr><td><b>Topology</b></td><td>拓樸</td><td>網路設備的連接方式，例如星狀、網狀。</td></tr>
+<tr><td><b>Bandwidth</b></td><td>頻寬</td><td>連線理論上每秒能傳的最大資料量。</td></tr>
+<tr><td><b>Latency</b></td><td>延遲</td><td>封包從一端到另一端所花的時間。</td></tr>
+</tbody></table></div>
+</div>
+<div class="card terms" id="t-secplus"><h3>CompTIA Security+（第 2–3 個月）</h3>
+<p class="note">Security+ 的考題用詞很固定，下面是考試大綱裡最常出現的字。</p>
+<h4>核心觀念</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>CIA triad</b><span class="full">Confidentiality, Integrity, Availability</span></td><td>CIA 三要素</td><td>資安的三個目標：機密性、完整性、可用性。</td></tr>
+<tr><td><b>AAA</b><span class="full">Authentication, Authorization, Accounting</span></td><td>驗證、授權、記錄</td><td>確認你是誰、你能做什麼、記下你做了什麼。</td></tr>
+<tr><td><b>Least privilege</b></td><td>最小權限原則</td><td>只給完成工作所需的最少權限。</td></tr>
+<tr><td><b>Defense in depth</b></td><td>縱深防禦</td><td>疊加多層防護，一層失效還有下一層。</td></tr>
+<tr><td><b>Zero Trust</b></td><td>零信任</td><td>不因為在內部網路就信任，每次存取都要驗證。</td></tr>
+<tr><td><b>Non-repudiation</b></td><td>不可否認性</td><td>做過的事無法否認，通常靠數位簽章達成。</td></tr>
+</tbody></table></div>
+<h4>身分與存取管理</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Authentication</b></td><td>身分驗證</td><td>確認使用者是誰，例如密碼、指紋。</td></tr>
+<tr><td><b>Authorization</b></td><td>授權</td><td>確認使用者可以存取哪些資源。</td></tr>
+<tr><td><b>MFA</b><span class="full">Multi-Factor Authentication</span></td><td>多因素驗證</td><td>結合兩種以上不同類型的驗證，例如密碼加手機驗證碼。</td></tr>
+<tr><td><b>SSO</b><span class="full">Single Sign-On</span></td><td>單一登入</td><td>登入一次就能使用多個系統。</td></tr>
+<tr><td><b>IAM</b><span class="full">Identity and Access Management</span></td><td>身分與存取管理</td><td>管理帳號、身分與權限的整套制度與工具。</td></tr>
+<tr><td><b>RBAC</b><span class="full">Role-Based Access Control</span></td><td>角色型存取控制</td><td>依職務角色給權限，而不是一個人一個人設定。</td></tr>
+<tr><td><b>SAML / OAuth / OIDC</b><span class="full">Security Assertion Markup Language / Open Authorization / OpenID Connect</span></td><td>聯合身分協定</td><td>讓不同系統互相信任登入結果的標準；OAuth 處理授權，OIDC 在其上加入身分驗證。</td></tr>
+</tbody></table></div>
+<h4>密碼學</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Encryption</b></td><td>加密</td><td>把資料變成沒有金鑰就讀不懂的形式。</td></tr>
+<tr><td><b>Symmetric encryption</b></td><td>對稱式加密</td><td>加密和解密用同一把金鑰，速度快，例如 AES。</td></tr>
+<tr><td><b>Asymmetric encryption</b></td><td>非對稱式加密</td><td>用公鑰與私鑰一對金鑰，例如 RSA、ECC。</td></tr>
+<tr><td><b>Hashing</b></td><td>雜湊</td><td>把資料轉成固定長度的摘要，無法還原，用來檢查完整性，例如 SHA-256。</td></tr>
+<tr><td><b>Salt</b></td><td>鹽值</td><td>雜湊密碼前加上的隨機值，讓相同密碼得到不同雜湊值。</td></tr>
+<tr><td><b>Digital signature</b></td><td>數位簽章</td><td>用私鑰簽署，證明來源並確保內容沒被改過。</td></tr>
+<tr><td><b>PKI</b><span class="full">Public Key Infrastructure</span></td><td>公開金鑰基礎建設</td><td>發放、管理與撤銷數位憑證的整套體系。</td></tr>
+<tr><td><b>CA</b><span class="full">Certificate Authority</span></td><td>憑證授權中心</td><td>簽發數位憑證、擔保公鑰屬於誰的機構。</td></tr>
+</tbody></table></div>
+<h4>威脅與攻擊</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Threat actor</b></td><td>威脅行為者</td><td>發動攻擊的人或組織，例如駭客組織、國家級團體、內部人員。</td></tr>
+<tr><td><b>Vulnerability</b></td><td>弱點、漏洞</td><td>系統中可以被利用的缺陷。</td></tr>
+<tr><td><b>Exploit</b></td><td>漏洞利用</td><td>利用弱點達成攻擊的程式或手法。</td></tr>
+<tr><td><b>Zero-day</b></td><td>零時差漏洞</td><td>廠商還不知道或還沒有修補的漏洞。</td></tr>
+<tr><td><b>Malware</b></td><td>惡意軟體</td><td>病毒、蠕蟲、木馬等有害程式的統稱。</td></tr>
+<tr><td><b>Ransomware</b></td><td>勒索軟體</td><td>加密受害者檔案並要求贖金的惡意軟體。</td></tr>
+<tr><td><b>Phishing</b></td><td>網路釣魚</td><td>假冒可信來源騙取帳密或誘使點擊。</td></tr>
+<tr><td><b>Social engineering</b></td><td>社交工程</td><td>利用人性弱點而不是技術弱點的攻擊。</td></tr>
+<tr><td><b>DoS / DDoS</b><span class="full">Denial of Service / Distributed Denial of Service</span></td><td>阻斷服務／分散式阻斷服務</td><td>用大量流量或請求讓服務癱瘓。</td></tr>
+<tr><td><b>On-path attack</b></td><td>中間人攻擊</td><td>攻擊者插在通訊雙方中間竊聽或竄改，舊稱 MitM（Man-in-the-Middle）。</td></tr>
+<tr><td><b>SQL injection (SQLi)</b></td><td>SQL 注入</td><td>把惡意 SQL 塞進輸入欄位，讓資料庫執行。</td></tr>
+<tr><td><b>XSS</b><span class="full">Cross-Site Scripting</span></td><td>跨站腳本攻擊</td><td>把惡意 JavaScript 注入網頁，在其他使用者的瀏覽器執行。</td></tr>
+<tr><td><b>APT</b><span class="full">Advanced Persistent Threat</span></td><td>進階持續性威脅</td><td>長期潛伏、目標明確的高技術攻擊行動。</td></tr>
+<tr><td><b>CVE</b><span class="full">Common Vulnerabilities and Exposures</span></td><td>通用漏洞揭露</td><td>公開漏洞的統一編號，例如 CVE-2021-44228。</td></tr>
+<tr><td><b>CVSS</b><span class="full">Common Vulnerability Scoring System</span></td><td>通用漏洞評分系統</td><td>用 0 到 10 分評估漏洞嚴重程度。</td></tr>
+</tbody></table></div>
+<h4>防護與維運</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>IDS / IPS</b><span class="full">Intrusion Detection System / Intrusion Prevention System</span></td><td>入侵偵測系統／入侵防禦系統</td><td>IDS 只偵測並告警，IPS 會主動阻擋。</td></tr>
+<tr><td><b>SIEM</b><span class="full">Security Information and Event Management</span></td><td>資安資訊與事件管理</td><td>集中收集各處日誌並關聯分析，找出可疑事件。</td></tr>
+<tr><td><b>EDR</b><span class="full">Endpoint Detection and Response</span></td><td>端點偵測與回應</td><td>在電腦和伺服器上偵測並處理威脅的工具。</td></tr>
+<tr><td><b>DLP</b><span class="full">Data Loss Prevention</span></td><td>資料外洩防護</td><td>防止機敏資料被傳出組織。</td></tr>
+<tr><td><b>Hardening</b></td><td>系統強化</td><td>關閉不需要的服務、調整設定，縮小攻擊面。</td></tr>
+<tr><td><b>Patch management</b></td><td>修補管理</td><td>有系統地測試並安裝安全更新。</td></tr>
+<tr><td><b>Vulnerability scan</b></td><td>弱點掃描</td><td>用工具自動找出已知弱點。</td></tr>
+<tr><td><b>Penetration test</b></td><td>滲透測試</td><td>經授權後模擬真實攻擊，驗證弱點能不能被利用。</td></tr>
+<tr><td><b>Incident response (IR)</b></td><td>事件回應</td><td>發生資安事件時的處理流程：準備、偵測、圍堵、根除、復原、檢討。</td></tr>
+<tr><td><b>Digital forensics</b></td><td>數位鑑識</td><td>依法定程序蒐集與分析數位證據。</td></tr>
+<tr><td><b>Chain of custody</b></td><td>證據保管鏈</td><td>記錄證據從蒐集到呈堂的每一次經手，確保證據有效。</td></tr>
+</tbody></table></div>
+<h4>治理、風險與合規</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Risk</b></td><td>風險</td><td>威脅利用弱點造成損失的可能性與影響。</td></tr>
+<tr><td><b>Risk assessment</b></td><td>風險評鑑</td><td>找出並評估風險，決定處理優先順序。</td></tr>
+<tr><td><b>Risk treatment</b></td><td>風險處理</td><td>四種做法：降低（mitigate）、轉移（transfer）、避免（avoid）、接受（accept）。</td></tr>
+<tr><td><b>BIA</b><span class="full">Business Impact Analysis</span></td><td>營運衝擊分析</td><td>評估各業務停擺會造成多大影響。</td></tr>
+<tr><td><b>BCP / DRP</b><span class="full">Business Continuity Plan / Disaster Recovery Plan</span></td><td>營運持續計畫／災難復原計畫</td><td>讓業務在災害中持續運作，以及事後恢復 IT 系統的計畫。</td></tr>
+<tr><td><b>RTO / RPO</b><span class="full">Recovery Time Objective / Recovery Point Objective</span></td><td>復原時間目標／復原點目標</td><td>最晚多久要恢復服務；最多能接受遺失多久的資料。</td></tr>
+<tr><td><b>Compliance</b></td><td>合規</td><td>符合法規、標準與合約要求，例如 GDPR、PCI DSS。</td></tr>
+</tbody></table></div>
+</div>
+<div class="card terms" id="t-ccna"><h3>Cisco CCNA（第 4–8 個月）</h3>
+<p class="note">CCNA 的英文多半是設備指令和協定名稱，下面列的是考試大綱的主要名詞，以及 v2.0 新增的自動化與 AI 相關字。</p>
+<h4>設備操作</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>CLI</b><span class="full">Command-Line Interface</span></td><td>命令列介面</td><td>用打指令的方式設定 Cisco 設備，考試的實作題就在這裡。</td></tr>
+<tr><td><b>Privileged EXEC mode</b></td><td>特權執行模式</td><td>提示字元是 #，可以查看所有設定，輸入 enable 進入。</td></tr>
+<tr><td><b>Global configuration mode</b></td><td>全域設定模式</td><td>輸入 configure terminal 進入，修改設備設定。</td></tr>
+<tr><td><b>running-config / startup-config</b></td><td>執行中設定／開機設定</td><td>目前生效的設定存在記憶體，要存成開機設定，重開機才不會消失。</td></tr>
+</tbody></table></div>
+<h4>交換</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>VLAN</b><span class="full">Virtual LAN</span></td><td>虛擬區域網路</td><td>在同一台交換器上切出彼此隔離的多個網路。</td></tr>
+<tr><td><b>Access port</b></td><td>存取埠</td><td>只屬於一個 VLAN 的交換器連接埠，通常接電腦。</td></tr>
+<tr><td><b>Trunk (802.1Q)</b></td><td>主幹埠</td><td>同時承載多個 VLAN 的連線，用 802.1Q 標籤區分 VLAN。</td></tr>
+<tr><td><b>MAC address table</b></td><td>MAC 位址表</td><td>交換器記錄哪個 MAC 位址在哪個連接埠的表。</td></tr>
+<tr><td><b>STP</b><span class="full">Spanning Tree Protocol</span></td><td>生成樹協定</td><td>封鎖多餘的路徑，避免交換器之間形成迴圈。</td></tr>
+<tr><td><b>EtherChannel (LACP)</b><span class="full">Link Aggregation Control Protocol</span></td><td>鏈路聚合</td><td>把多條實體線路綁成一條邏輯線路，增加頻寬與備援。</td></tr>
+<tr><td><b>CDP / LLDP</b><span class="full">Cisco Discovery Protocol / Link Layer Discovery Protocol</span></td><td>鄰居探索協定</td><td>讓設備知道直接相連的鄰居是誰。</td></tr>
+</tbody></table></div>
+<h4>路由</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Routing table</b></td><td>路由表</td><td>路由器決定封包要往哪裡送的表。</td></tr>
+<tr><td><b>Static route</b></td><td>靜態路由</td><td>管理者手動設定的路由。</td></tr>
+<tr><td><b>Default route</b></td><td>預設路由</td><td>找不到更符合的路由時使用的路由，寫成 0.0.0.0/0。</td></tr>
+<tr><td><b>Next hop</b></td><td>下一跳</td><td>封包要交給的下一台路由器。</td></tr>
+<tr><td><b>OSPF</b><span class="full">Open Shortest Path First</span></td><td>開放最短路徑優先</td><td>CCNA 的重點動態路由協定，依連線成本計算最佳路徑。</td></tr>
+<tr><td><b>Administrative distance (AD)</b></td><td>管理距離</td><td>同一目的地有多個來源的路由時，用來比較哪個來源較可信，數字越小越優先。</td></tr>
+<tr><td><b>Metric</b></td><td>度量值</td><td>同一種路由協定內比較路徑好壞的數值。</td></tr>
+<tr><td><b>FHRP (HSRP)</b><span class="full">First Hop Redundancy Protocol / Hot Standby Router Protocol</span></td><td>第一跳備援協定</td><td>讓兩台路由器共用一個虛擬閘道位址，一台壞了另一台接手。</td></tr>
+</tbody></table></div>
+<h4>IP 服務與安全</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>ACL</b><span class="full">Access Control List</span></td><td>存取控制清單</td><td>依位址、協定或連接埠允許或拒絕流量的規則清單。</td></tr>
+<tr><td><b>PAT</b><span class="full">Port Address Translation</span></td><td>連接埠位址轉譯</td><td>多台主機共用一個公有 IP，用連接埠號碼區分，是最常見的 NAT 形式。</td></tr>
+<tr><td><b>QoS</b><span class="full">Quality of Service</span></td><td>服務品質</td><td>讓語音、視訊等重要流量優先傳送。</td></tr>
+<tr><td><b>DHCP snooping</b></td><td>DHCP 窺探</td><td>交換器只信任指定連接埠的 DHCP 回應，擋掉假冒的 DHCP 伺服器。</td></tr>
+<tr><td><b>DAI</b><span class="full">Dynamic ARP Inspection</span></td><td>動態 ARP 檢查</td><td>檢查 ARP 封包，防止 ARP 欺騙。</td></tr>
+<tr><td><b>Port security</b></td><td>連接埠安全</td><td>限制一個交換器連接埠可以接哪些或多少個 MAC 位址。</td></tr>
+<tr><td><b>RADIUS / TACACS+</b></td><td>集中驗證協定</td><td>把設備登入的驗證集中到伺服器處理，TACACS+ 是 Cisco 設備管理常用的。</td></tr>
+</tbody></table></div>
+<h4>無線</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>SSID</b><span class="full">Service Set Identifier</span></td><td>無線網路名稱</td><td>使用者看到的 Wi-Fi 名稱。</td></tr>
+<tr><td><b>WLC</b><span class="full">Wireless LAN Controller</span></td><td>無線區域網路控制器</td><td>集中管理大量無線基地台的設備。</td></tr>
+<tr><td><b>WPA2 / WPA3</b><span class="full">Wi-Fi Protected Access</span></td><td>Wi-Fi 保護存取</td><td>無線網路的加密與驗證標準，WPA3 較新也較安全。</td></tr>
+</tbody></table></div>
+<h4>自動化與 AI（v2.0 新增重點）</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>SDN</b><span class="full">Software-Defined Networking</span></td><td>軟體定義網路</td><td>把網路的控制邏輯集中到控制器，用軟體統一管理。</td></tr>
+<tr><td><b>Control plane / Data plane</b></td><td>控制層／資料層</td><td>決定封包要怎麼走的部分，以及實際轉送封包的部分。</td></tr>
+<tr><td><b>REST API</b><span class="full">Representational State Transfer API</span></td><td>REST 應用程式介面</td><td>用 HTTP 方法（GET、POST 等）操作網路設備或控制器。</td></tr>
+<tr><td><b>JSON</b><span class="full">JavaScript Object Notation</span></td><td>JSON 資料格式</td><td>API 傳資料最常用的格式，你寫 Java 應該很熟。</td></tr>
+<tr><td><b>Ansible</b></td><td>Ansible 自動化工具</td><td>用設定檔批次設定大量設備的工具。</td></tr>
+<tr><td><b>AIOps</b><span class="full">Artificial Intelligence for IT Operations</span></td><td>AI 智慧維運</td><td>用 AI 分析網路資料，自動找出異常與根本原因。</td></tr>
+</tbody></table></div>
+</div>
+<h3 class="group">進階分支：選定方向後再看</h3>
+<div class="card terms" id="t-appsec"><h3>應用程式安全（BSCP → OSWE → CSSLP）</h3>
+<p class="note">從這裡開始是進階分支。BSCP 和 OSWE 偏網頁攻擊實作，CSSLP 偏安全開發流程。</p>
+<h4>網頁弱點</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>OWASP Top 10</b><span class="full">Open Worldwide Application Security Project</span></td><td>OWASP 十大網頁風險</td><td>OWASP 定期公布的最常見網頁應用風險清單。</td></tr>
+<tr><td><b>Broken access control (IDOR)</b><span class="full">Insecure Direct Object Reference</span></td><td>存取控制失效</td><td>改一下網址裡的 ID 就能看到別人的資料，這類問題的統稱。</td></tr>
+<tr><td><b>CSRF</b><span class="full">Cross-Site Request Forgery</span></td><td>跨站請求偽造</td><td>誘使已登入的使用者在不知情下送出請求。</td></tr>
+<tr><td><b>SSRF</b><span class="full">Server-Side Request Forgery</span></td><td>伺服器端請求偽造</td><td>讓伺服器替攻擊者去連內部網路或雲端中繼資料服務。</td></tr>
+<tr><td><b>XXE</b><span class="full">XML External Entity</span></td><td>XML 外部實體注入</td><td>利用 XML 解析器讀取伺服器檔案或發出請求。</td></tr>
+<tr><td><b>Insecure deserialization</b></td><td>不安全的反序列化</td><td>把不可信的資料還原成物件時執行到惡意程式，Java 應用特別常見。</td></tr>
+<tr><td><b>SSTI</b><span class="full">Server-Side Template Injection</span></td><td>伺服器端模板注入</td><td>把程式碼注入模板引擎，在伺服器上執行。</td></tr>
+<tr><td><b>Path traversal</b></td><td>路徑穿越</td><td>用 ../ 跳出指定資料夾讀取其他檔案。</td></tr>
+<tr><td><b>Command injection</b></td><td>指令注入</td><td>讓應用程式把輸入當成作業系統指令執行。</td></tr>
+<tr><td><b>Race condition</b></td><td>競爭條件</td><td>同時送出多個請求，利用處理順序的空檔繞過檢查。</td></tr>
+</tbody></table></div>
+<h4>測試方法與工具</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Proxy / Intercept</b></td><td>代理伺服器／攔截</td><td>Burp Suite 夾在瀏覽器和網站中間，攔下請求修改後再送出。</td></tr>
+<tr><td><b>Repeater / Intruder</b></td><td>Burp 重送器／自動化攻擊工具</td><td>Repeater 手動反覆改送同一個請求，Intruder 自動帶入大量變化。</td></tr>
+<tr><td><b>Payload</b></td><td>攻擊酬載</td><td>送進目標用來觸發弱點的那段內容。</td></tr>
+<tr><td><b>PoC</b><span class="full">Proof of Concept</span></td><td>概念驗證</td><td>證明弱點可被利用的最小可行攻擊程式，OSWE 要你自己寫。</td></tr>
+<tr><td><b>White-box / Black-box testing</b></td><td>白箱測試／黑箱測試</td><td>看得到原始碼的測試，以及只從外部測試。OSWE 是白箱。</td></tr>
+<tr><td><b>SAST / DAST / SCA</b><span class="full">Static / Dynamic Application Security Testing / Software Composition Analysis</span></td><td>靜態／動態應用程式安全測試／軟體組成分析</td><td>掃原始碼、掃執行中的應用、檢查第三方套件的已知漏洞。</td></tr>
+</tbody></table></div>
+<h4>安全開發流程（CSSLP）</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>SDLC / SSDLC</b><span class="full">Software Development Life Cycle / Secure SDLC</span></td><td>軟體開發生命週期／安全軟體開發生命週期</td><td>從需求到維運的開發流程，以及在每個階段都納入安全的做法。</td></tr>
+<tr><td><b>Threat modeling</b></td><td>威脅建模</td><td>在設計階段找出系統可能被怎麼攻擊，常用 STRIDE 分類。</td></tr>
+<tr><td><b>Secure coding</b></td><td>安全程式設計</td><td>輸入驗證、輸出編碼、參數化查詢等寫程式的安全習慣。</td></tr>
+<tr><td><b>SBOM</b><span class="full">Software Bill of Materials</span></td><td>軟體物料清單</td><td>列出軟體用到的所有元件與版本，方便追蹤漏洞。</td></tr>
+<tr><td><b>Supply chain attack</b></td><td>供應鏈攻擊</td><td>透過被入侵的第三方套件或工具攻擊下游使用者。</td></tr>
+</tbody></table></div>
+</div>
+<div class="card terms" id="t-attack"><h3>攻擊分支（PenTest+ → OSCP+）</h3>
+<h4>滲透測試流程</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Rules of engagement (RoE)</b></td><td>測試規則</td><td>事先約定測試範圍、時間與禁止事項的文件，沒有它就不能測。</td></tr>
+<tr><td><b>Scope</b></td><td>測試範圍</td><td>授權可以測試的系統與位址。</td></tr>
+<tr><td><b>Reconnaissance</b></td><td>偵察</td><td>蒐集目標資訊，分被動（不接觸目標）與主動。</td></tr>
+<tr><td><b>Enumeration</b></td><td>列舉</td><td>深入找出服務版本、帳號、共用資料夾等細節。</td></tr>
+<tr><td><b>Privilege escalation</b></td><td>權限提升</td><td>從一般使用者拿到管理員或 root 權限。</td></tr>
+<tr><td><b>Lateral movement</b></td><td>橫向移動</td><td>從一台被攻陷的主機移動到網路中的其他主機。</td></tr>
+<tr><td><b>Pivoting</b></td><td>跳板</td><td>透過已攻陷的主機去連原本連不到的內部網路。</td></tr>
+<tr><td><b>Reverse shell / Bind shell</b></td><td>反向連線殼層／綁定殼層</td><td>讓目標主機主動連回攻擊者，或在目標上開埠等攻擊者連入。</td></tr>
+<tr><td><b>Post-exploitation</b></td><td>後滲透</td><td>取得存取權之後的動作，例如蒐集資料、維持存取。</td></tr>
+</tbody></table></div>
+<h4>Windows 網域</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Active Directory (AD)</b></td><td>Active Directory 目錄服務</td><td>企業管理 Windows 帳號與電腦的系統，OSCP+ 考試必考一組 AD 環境。</td></tr>
+<tr><td><b>Domain controller (DC)</b></td><td>網域控制站</td><td>存放 AD 資料並負責驗證的伺服器。</td></tr>
+<tr><td><b>Kerberos</b></td><td>Kerberos 驗證協定</td><td>AD 使用的票證式驗證協定。</td></tr>
+<tr><td><b>Kerberoasting</b></td><td>Kerberoasting 攻擊</td><td>取得服務帳號的 Kerberos 票證後離線破解密碼。</td></tr>
+</tbody></table></div>
+</div>
+<div class="card terms" id="t-defense"><h3>防禦分支（CCNA Cybersecurity → CySA+）</h3>
+<h4>監控與分析</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>SOC</b><span class="full">Security Operations Center</span></td><td>資安監控中心</td><td>全天候監控、分析與處理資安事件的團隊。</td></tr>
+<tr><td><b>Triage</b></td><td>分級研判</td><td>依嚴重程度排出告警處理的先後順序。</td></tr>
+<tr><td><b>False positive / False negative</b></td><td>誤報／漏報</td><td>沒問題卻告警，以及有問題卻沒告警。</td></tr>
+<tr><td><b>IOC</b><span class="full">Indicator of Compromise</span></td><td>入侵指標</td><td>代表系統可能已被入侵的跡象，例如惡意 IP、檔案雜湊值。</td></tr>
+<tr><td><b>TTP</b><span class="full">Tactics, Techniques, and Procedures</span></td><td>戰術、技術與程序</td><td>描述攻擊者行為模式的方式。</td></tr>
+<tr><td><b>MITRE ATT&amp;CK</b></td><td>MITRE ATT&amp;CK 框架</td><td>整理真實攻擊者 TTP 的公開知識庫，防守方用來對照偵測能力。</td></tr>
+<tr><td><b>Threat hunting</b></td><td>威脅獵捕</td><td>主動在環境中找出還沒觸發告警的攻擊。</td></tr>
+<tr><td><b>SOAR</b><span class="full">Security Orchestration, Automation, and Response</span></td><td>資安協作、自動化與回應</td><td>把告警處理流程自動化的平台。</td></tr>
+<tr><td><b>Playbook</b></td><td>應變劇本</td><td>針對特定事件類型的標準處理步驟。</td></tr>
+<tr><td><b>NetFlow</b></td><td>NetFlow 流量紀錄</td><td>記錄誰和誰、在什麼時間、傳了多少資料，不含封包內容。</td></tr>
+<tr><td><b>Sandbox</b></td><td>沙箱</td><td>隔離的環境，用來安全地執行可疑檔案並觀察行為。</td></tr>
+</tbody></table></div>
+</div>
+<div class="card terms" id="t-mgmt"><h3>管理分支（CISSP → CISM）</h3>
+<h4>治理與風險管理</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>英文名詞</th><th>中文</th><th>白話說明</th></tr></thead><tbody>
+<tr><td><b>Governance</b></td><td>治理</td><td>由高層訂定方向、政策與責任，確保資安支援業務目標。</td></tr>
+<tr><td><b>Policy / Standard / Procedure</b></td><td>政策／標準／程序</td><td>高層的原則、具體的要求、一步一步的做法，由上往下越來越細。</td></tr>
+<tr><td><b>Control</b></td><td>控制措施</td><td>用來降低風險的手段，分行政、技術、實體三類。</td></tr>
+<tr><td><b>Risk appetite</b></td><td>風險胃納</td><td>組織願意承擔多少風險來達成目標。</td></tr>
+<tr><td><b>Residual risk</b></td><td>殘餘風險</td><td>採取控制措施之後仍然剩下的風險。</td></tr>
+<tr><td><b>Asset / Data classification</b></td><td>資產／資料分級</td><td>盤點資產並依機敏程度分級，決定保護強度。</td></tr>
+<tr><td><b>Due care / Due diligence</b></td><td>應盡注意／應盡查核</td><td>做該做的保護，以及事先查清楚該做什麼，是管理責任的法律用語。</td></tr>
+<tr><td><b>Third-party risk</b></td><td>第三方風險</td><td>供應商或外包商帶來的資安風險。</td></tr>
+<tr><td><b>Audit</b></td><td>稽核</td><td>由獨立單位檢查控制措施是否落實。</td></tr>
+<tr><td><b>ISO/IEC 27001</b></td><td>資訊安全管理系統標準</td><td>國際通用的資安管理制度標準，企業可以申請驗證。</td></tr>
+<tr><td><b>NIST CSF</b><span class="full">NIST Cybersecurity Framework</span></td><td>NIST 網路安全框架</td><td>美國 NIST 的資安框架，2.0 版分為治理、識別、保護、偵測、回應、復原六項功能。</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+
 <footer class="band" id="log">
 <div class="wrap">
 <h2>更新紀錄</h2>
 <ul class="dates">
+<li><b>2026 年 12 月 11 日：</b>新增「英文名詞」分頁：依證照整理 180 個常見英文術語，附縮寫全名、中文譯名與白話說明，從網路基礎、Security+、CCNA 開始，再到進階分支。</li>
 <li><b>2026 年 12 月 11 日：</b>擴充入門三關（網路基礎、Security+、CCNA）的學習資源：加上建議讀書順序、給 Java 開發者的起點建議，以及更多影片、書、免費實作、社群與模擬考；註明 CCNA 官方教科書 v2.0 版預計 2026 年底到 2027 年初出版。</li>
 <li><b>2026 年 12 月 11 日：</b>新增「學習資源」分頁：依證照列出官方教材、課程、實作環境，以及官方樣題與模擬考，標示免費或付費，並說明為什麼不提供歷屆真題。</li>
 <li><b>2026 年 12 月 11 日：</b>依 Java 開發背景調整起點：Network+ 改為自學不考、先 Security+ 再 CCNA，新增應用程式安全分支（BSCP、OSWE、CSSLP）。</li>
