@@ -1,0 +1,1156 @@
+{
+  "title": "英文名詞認識",
+  "intro": "這些考試都只有英文版，題目和教材用的都是英文術語。先從入門三關最常見的名詞開始，再到進階分支。每個名詞附上縮寫全名、常見中文譯名和一句話說明，順序由基礎到進階。",
+  "note": "中文譯名以台灣常見用法為主，同一個名詞可能有不同譯法；考試時看到的一律是英文。說明是我用白話寫的簡介，細節以各證照的官方考試大綱為準。",
+  "groups": [
+    {
+      "title": "入門三關：最先用到的名詞",
+      "sections": [
+        {
+          "id": "t-net",
+          "nav": "網路基礎",
+          "title": "網路基礎（Network+ 範圍，第 1 個月）",
+          "note": "這些字幾乎每張證照都會用到，Security+ 和 CCNA 都預設你已經會。",
+          "topics": [
+            {
+              "title": "模型與傳輸",
+              "terms": [
+                {
+                  "term": "OSI model",
+                  "full": "Open Systems Interconnection model",
+                  "zh": "OSI 七層模型",
+                  "desc": "把網路通訊分成七層的參考模型，從實體層到應用層，排錯時用來定位問題在哪一層。"
+                },
+                {
+                  "term": "TCP/IP model",
+                  "zh": "TCP/IP 模型",
+                  "desc": "實際網路使用的四層模型：網路存取、網際網路、傳輸、應用。"
+                },
+                {
+                  "term": "Encapsulation",
+                  "zh": "封裝",
+                  "desc": "資料往下層傳時，每一層在前面加上自己的標頭。"
+                },
+                {
+                  "term": "PDU",
+                  "full": "Protocol Data Unit",
+                  "zh": "協定資料單元",
+                  "desc": "每層資料的稱呼：第 2 層叫 frame（訊框）、第 3 層叫 packet（封包）、第 4 層叫 segment（區段）。"
+                },
+                {
+                  "term": "TCP",
+                  "full": "Transmission Control Protocol",
+                  "zh": "傳輸控制協定",
+                  "desc": "要先建立連線、會確認收到與重送的可靠傳輸，HTTP 和 SSH 都用它。"
+                },
+                {
+                  "term": "UDP",
+                  "full": "User Datagram Protocol",
+                  "zh": "使用者資料包協定",
+                  "desc": "不建立連線、不重送，速度快，DNS 查詢和影音串流常用。"
+                },
+                {
+                  "term": "Three-way handshake",
+                  "zh": "三方交握",
+                  "desc": "TCP 建立連線的 SYN、SYN-ACK、ACK 三個步驟。"
+                },
+                {
+                  "term": "Port",
+                  "zh": "連接埠",
+                  "desc": "用 0 到 65535 的號碼區分同一台主機上的服務，例如 HTTPS 是 443。"
+                }
+              ]
+            },
+            {
+              "title": "位址與子網路",
+              "terms": [
+                {
+                  "term": "IP address",
+                  "full": "Internet Protocol address",
+                  "zh": "IP 位址",
+                  "desc": "第 3 層的邏輯位址，IPv4 是 32 位元，IPv6 是 128 位元。"
+                },
+                {
+                  "term": "MAC address",
+                  "full": "Media Access Control address",
+                  "zh": "MAC 位址、實體位址",
+                  "desc": "網卡的 48 位元第 2 層位址，只在同一個區域網路內使用。"
+                },
+                {
+                  "term": "Subnet mask",
+                  "zh": "子網路遮罩",
+                  "desc": "標出 IP 位址中哪幾位元是網路部分，例如 255.255.255.0。"
+                },
+                {
+                  "term": "CIDR",
+                  "full": "Classless Inter-Domain Routing",
+                  "zh": "無類別網域間路由",
+                  "desc": "用斜線寫法表示網路大小，例如 /24 代表前 24 位元是網路部分。"
+                },
+                {
+                  "term": "Subnetting",
+                  "zh": "子網路切割",
+                  "desc": "把一個網路切成多個較小的網路，CCNA 要能心算。"
+                },
+                {
+                  "term": "Default gateway",
+                  "zh": "預設閘道",
+                  "desc": "主機要送到其他網路的封包，先交給的那台路由器。"
+                },
+                {
+                  "term": "Private IP address",
+                  "zh": "私有 IP 位址",
+                  "desc": "RFC 1918 保留給內部網路的位址段，例如 10.0.0.0/8、192.168.0.0/16，不能直接上網際網路。"
+                },
+                {
+                  "term": "Unicast / Broadcast / Multicast",
+                  "zh": "單播／廣播／多播",
+                  "desc": "送給一台、送給同網段所有主機、送給一群訂閱的主機。"
+                },
+                {
+                  "term": "Loopback",
+                  "zh": "迴路位址",
+                  "desc": "主機指向自己的位址，IPv4 是 127.0.0.1。"
+                }
+              ]
+            },
+            {
+              "title": "常見網路服務",
+              "terms": [
+                {
+                  "term": "DNS",
+                  "full": "Domain Name System",
+                  "zh": "網域名稱系統",
+                  "desc": "把網域名稱轉成 IP 位址的服務。"
+                },
+                {
+                  "term": "DHCP",
+                  "full": "Dynamic Host Configuration Protocol",
+                  "zh": "動態主機設定協定",
+                  "desc": "自動分配 IP 位址、遮罩、閘道和 DNS 給主機。"
+                },
+                {
+                  "term": "NAT",
+                  "full": "Network Address Translation",
+                  "zh": "網路位址轉譯",
+                  "desc": "把內部私有位址換成公有位址再送出，家用路由器都在做這件事。"
+                },
+                {
+                  "term": "ARP",
+                  "full": "Address Resolution Protocol",
+                  "zh": "位址解析協定",
+                  "desc": "在區域網路內用 IP 位址查出對方的 MAC 位址。"
+                },
+                {
+                  "term": "ICMP",
+                  "full": "Internet Control Message Protocol",
+                  "zh": "網際網路控制訊息協定",
+                  "desc": "傳送錯誤與診斷訊息，ping 和 traceroute 都靠它。"
+                },
+                {
+                  "term": "NTP",
+                  "full": "Network Time Protocol",
+                  "zh": "網路時間協定",
+                  "desc": "同步設備時間，日誌和憑證驗證都要時間正確。"
+                },
+                {
+                  "term": "SSH",
+                  "full": "Secure Shell",
+                  "zh": "安全殼層",
+                  "desc": "加密的遠端登入協定，取代明文的 Telnet，預設連接埠 22。"
+                },
+                {
+                  "term": "TLS",
+                  "full": "Transport Layer Security",
+                  "zh": "傳輸層安全性",
+                  "desc": "HTTPS 背後的加密協定，SSL 的後繼者。"
+                },
+                {
+                  "term": "SNMP",
+                  "full": "Simple Network Management Protocol",
+                  "zh": "簡易網路管理協定",
+                  "desc": "集中監控與管理網路設備狀態。"
+                },
+                {
+                  "term": "Syslog",
+                  "zh": "系統日誌協定",
+                  "desc": "把設備的日誌訊息送到集中的日誌伺服器。"
+                }
+              ]
+            },
+            {
+              "title": "設備與效能",
+              "terms": [
+                {
+                  "term": "Router",
+                  "zh": "路由器",
+                  "desc": "在不同網路之間轉送封包，看的是 IP 位址。"
+                },
+                {
+                  "term": "Switch",
+                  "zh": "交換器",
+                  "desc": "在同一個區域網路內轉送訊框，看的是 MAC 位址。"
+                },
+                {
+                  "term": "Firewall",
+                  "zh": "防火牆",
+                  "desc": "依規則允許或阻擋流量的設備或軟體。"
+                },
+                {
+                  "term": "Access point (AP)",
+                  "zh": "無線基地台",
+                  "desc": "讓無線裝置連上有線網路的設備。"
+                },
+                {
+                  "term": "LAN / WAN",
+                  "full": "Local Area Network / Wide Area Network",
+                  "zh": "區域網路／廣域網路",
+                  "desc": "一棟建築內的網路，以及連接各地據點的網路。"
+                },
+                {
+                  "term": "Topology",
+                  "zh": "拓樸",
+                  "desc": "網路設備的連接方式，例如星狀、網狀。"
+                },
+                {
+                  "term": "Bandwidth",
+                  "zh": "頻寬",
+                  "desc": "連線理論上每秒能傳的最大資料量。"
+                },
+                {
+                  "term": "Latency",
+                  "zh": "延遲",
+                  "desc": "封包從一端到另一端所花的時間。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-secplus",
+          "nav": "Security+",
+          "title": "CompTIA Security+（第 2–3 個月）",
+          "note": "Security+ 的考題用詞很固定，下面是考試大綱裡最常出現的字。",
+          "topics": [
+            {
+              "title": "核心觀念",
+              "terms": [
+                {
+                  "term": "CIA triad",
+                  "full": "Confidentiality, Integrity, Availability",
+                  "zh": "CIA 三要素",
+                  "desc": "資安的三個目標：機密性、完整性、可用性。"
+                },
+                {
+                  "term": "AAA",
+                  "full": "Authentication, Authorization, Accounting",
+                  "zh": "驗證、授權、記錄",
+                  "desc": "確認你是誰、你能做什麼、記下你做了什麼。"
+                },
+                {
+                  "term": "Least privilege",
+                  "zh": "最小權限原則",
+                  "desc": "只給完成工作所需的最少權限。"
+                },
+                {
+                  "term": "Defense in depth",
+                  "zh": "縱深防禦",
+                  "desc": "疊加多層防護，一層失效還有下一層。"
+                },
+                {
+                  "term": "Zero Trust",
+                  "zh": "零信任",
+                  "desc": "不因為在內部網路就信任，每次存取都要驗證。"
+                },
+                {
+                  "term": "Non-repudiation",
+                  "zh": "不可否認性",
+                  "desc": "做過的事無法否認，通常靠數位簽章達成。"
+                }
+              ]
+            },
+            {
+              "title": "身分與存取管理",
+              "terms": [
+                {
+                  "term": "Authentication",
+                  "zh": "身分驗證",
+                  "desc": "確認使用者是誰，例如密碼、指紋。"
+                },
+                {
+                  "term": "Authorization",
+                  "zh": "授權",
+                  "desc": "確認使用者可以存取哪些資源。"
+                },
+                {
+                  "term": "MFA",
+                  "full": "Multi-Factor Authentication",
+                  "zh": "多因素驗證",
+                  "desc": "結合兩種以上不同類型的驗證，例如密碼加手機驗證碼。"
+                },
+                {
+                  "term": "SSO",
+                  "full": "Single Sign-On",
+                  "zh": "單一登入",
+                  "desc": "登入一次就能使用多個系統。"
+                },
+                {
+                  "term": "IAM",
+                  "full": "Identity and Access Management",
+                  "zh": "身分與存取管理",
+                  "desc": "管理帳號、身分與權限的整套制度與工具。"
+                },
+                {
+                  "term": "RBAC",
+                  "full": "Role-Based Access Control",
+                  "zh": "角色型存取控制",
+                  "desc": "依職務角色給權限，而不是一個人一個人設定。"
+                },
+                {
+                  "term": "SAML / OAuth / OIDC",
+                  "full": "Security Assertion Markup Language / Open Authorization / OpenID Connect",
+                  "zh": "聯合身分協定",
+                  "desc": "讓不同系統互相信任登入結果的標準；OAuth 處理授權，OIDC 在其上加入身分驗證。"
+                }
+              ]
+            },
+            {
+              "title": "密碼學",
+              "terms": [
+                {
+                  "term": "Encryption",
+                  "zh": "加密",
+                  "desc": "把資料變成沒有金鑰就讀不懂的形式。"
+                },
+                {
+                  "term": "Symmetric encryption",
+                  "zh": "對稱式加密",
+                  "desc": "加密和解密用同一把金鑰，速度快，例如 AES。"
+                },
+                {
+                  "term": "Asymmetric encryption",
+                  "zh": "非對稱式加密",
+                  "desc": "用公鑰與私鑰一對金鑰，例如 RSA、ECC。"
+                },
+                {
+                  "term": "Hashing",
+                  "zh": "雜湊",
+                  "desc": "把資料轉成固定長度的摘要，無法還原，用來檢查完整性，例如 SHA-256。"
+                },
+                {
+                  "term": "Salt",
+                  "zh": "鹽值",
+                  "desc": "雜湊密碼前加上的隨機值，讓相同密碼得到不同雜湊值。"
+                },
+                {
+                  "term": "Digital signature",
+                  "zh": "數位簽章",
+                  "desc": "用私鑰簽署，證明來源並確保內容沒被改過。"
+                },
+                {
+                  "term": "PKI",
+                  "full": "Public Key Infrastructure",
+                  "zh": "公開金鑰基礎建設",
+                  "desc": "發放、管理與撤銷數位憑證的整套體系。"
+                },
+                {
+                  "term": "CA",
+                  "full": "Certificate Authority",
+                  "zh": "憑證授權中心",
+                  "desc": "簽發數位憑證、擔保公鑰屬於誰的機構。"
+                }
+              ]
+            },
+            {
+              "title": "威脅與攻擊",
+              "terms": [
+                {
+                  "term": "Threat actor",
+                  "zh": "威脅行為者",
+                  "desc": "發動攻擊的人或組織，例如駭客組織、國家級團體、內部人員。"
+                },
+                {
+                  "term": "Vulnerability",
+                  "zh": "弱點、漏洞",
+                  "desc": "系統中可以被利用的缺陷。"
+                },
+                {
+                  "term": "Exploit",
+                  "zh": "漏洞利用",
+                  "desc": "利用弱點達成攻擊的程式或手法。"
+                },
+                {
+                  "term": "Zero-day",
+                  "zh": "零時差漏洞",
+                  "desc": "廠商還不知道或還沒有修補的漏洞。"
+                },
+                {
+                  "term": "Malware",
+                  "zh": "惡意軟體",
+                  "desc": "病毒、蠕蟲、木馬等有害程式的統稱。"
+                },
+                {
+                  "term": "Ransomware",
+                  "zh": "勒索軟體",
+                  "desc": "加密受害者檔案並要求贖金的惡意軟體。"
+                },
+                {
+                  "term": "Phishing",
+                  "zh": "網路釣魚",
+                  "desc": "假冒可信來源騙取帳密或誘使點擊。"
+                },
+                {
+                  "term": "Social engineering",
+                  "zh": "社交工程",
+                  "desc": "利用人性弱點而不是技術弱點的攻擊。"
+                },
+                {
+                  "term": "DoS / DDoS",
+                  "full": "Denial of Service / Distributed Denial of Service",
+                  "zh": "阻斷服務／分散式阻斷服務",
+                  "desc": "用大量流量或請求讓服務癱瘓。"
+                },
+                {
+                  "term": "On-path attack",
+                  "zh": "中間人攻擊",
+                  "desc": "攻擊者插在通訊雙方中間竊聽或竄改，舊稱 MitM（Man-in-the-Middle）。"
+                },
+                {
+                  "term": "SQL injection (SQLi)",
+                  "zh": "SQL 注入",
+                  "desc": "把惡意 SQL 塞進輸入欄位，讓資料庫執行。"
+                },
+                {
+                  "term": "XSS",
+                  "full": "Cross-Site Scripting",
+                  "zh": "跨站腳本攻擊",
+                  "desc": "把惡意 JavaScript 注入網頁，在其他使用者的瀏覽器執行。"
+                },
+                {
+                  "term": "APT",
+                  "full": "Advanced Persistent Threat",
+                  "zh": "進階持續性威脅",
+                  "desc": "長期潛伏、目標明確的高技術攻擊行動。"
+                },
+                {
+                  "term": "CVE",
+                  "full": "Common Vulnerabilities and Exposures",
+                  "zh": "通用漏洞揭露",
+                  "desc": "公開漏洞的統一編號，例如 CVE-2021-44228。"
+                },
+                {
+                  "term": "CVSS",
+                  "full": "Common Vulnerability Scoring System",
+                  "zh": "通用漏洞評分系統",
+                  "desc": "用 0 到 10 分評估漏洞嚴重程度。"
+                }
+              ]
+            },
+            {
+              "title": "防護與維運",
+              "terms": [
+                {
+                  "term": "IDS / IPS",
+                  "full": "Intrusion Detection System / Intrusion Prevention System",
+                  "zh": "入侵偵測系統／入侵防禦系統",
+                  "desc": "IDS 只偵測並告警，IPS 會主動阻擋。"
+                },
+                {
+                  "term": "SIEM",
+                  "full": "Security Information and Event Management",
+                  "zh": "資安資訊與事件管理",
+                  "desc": "集中收集各處日誌並關聯分析，找出可疑事件。"
+                },
+                {
+                  "term": "EDR",
+                  "full": "Endpoint Detection and Response",
+                  "zh": "端點偵測與回應",
+                  "desc": "在電腦和伺服器上偵測並處理威脅的工具。"
+                },
+                {
+                  "term": "DLP",
+                  "full": "Data Loss Prevention",
+                  "zh": "資料外洩防護",
+                  "desc": "防止機敏資料被傳出組織。"
+                },
+                {
+                  "term": "Hardening",
+                  "zh": "系統強化",
+                  "desc": "關閉不需要的服務、調整設定，縮小攻擊面。"
+                },
+                {
+                  "term": "Patch management",
+                  "zh": "修補管理",
+                  "desc": "有系統地測試並安裝安全更新。"
+                },
+                {
+                  "term": "Vulnerability scan",
+                  "zh": "弱點掃描",
+                  "desc": "用工具自動找出已知弱點。"
+                },
+                {
+                  "term": "Penetration test",
+                  "zh": "滲透測試",
+                  "desc": "經授權後模擬真實攻擊，驗證弱點能不能被利用。"
+                },
+                {
+                  "term": "Incident response (IR)",
+                  "zh": "事件回應",
+                  "desc": "發生資安事件時的處理流程：準備、偵測、圍堵、根除、復原、檢討。"
+                },
+                {
+                  "term": "Digital forensics",
+                  "zh": "數位鑑識",
+                  "desc": "依法定程序蒐集與分析數位證據。"
+                },
+                {
+                  "term": "Chain of custody",
+                  "zh": "證據保管鏈",
+                  "desc": "記錄證據從蒐集到呈堂的每一次經手，確保證據有效。"
+                }
+              ]
+            },
+            {
+              "title": "治理、風險與合規",
+              "terms": [
+                {
+                  "term": "Risk",
+                  "zh": "風險",
+                  "desc": "威脅利用弱點造成損失的可能性與影響。"
+                },
+                {
+                  "term": "Risk assessment",
+                  "zh": "風險評鑑",
+                  "desc": "找出並評估風險，決定處理優先順序。"
+                },
+                {
+                  "term": "Risk treatment",
+                  "zh": "風險處理",
+                  "desc": "四種做法：降低（mitigate）、轉移（transfer）、避免（avoid）、接受（accept）。"
+                },
+                {
+                  "term": "BIA",
+                  "full": "Business Impact Analysis",
+                  "zh": "營運衝擊分析",
+                  "desc": "評估各業務停擺會造成多大影響。"
+                },
+                {
+                  "term": "BCP / DRP",
+                  "full": "Business Continuity Plan / Disaster Recovery Plan",
+                  "zh": "營運持續計畫／災難復原計畫",
+                  "desc": "讓業務在災害中持續運作，以及事後恢復 IT 系統的計畫。"
+                },
+                {
+                  "term": "RTO / RPO",
+                  "full": "Recovery Time Objective / Recovery Point Objective",
+                  "zh": "復原時間目標／復原點目標",
+                  "desc": "最晚多久要恢復服務；最多能接受遺失多久的資料。"
+                },
+                {
+                  "term": "Compliance",
+                  "zh": "合規",
+                  "desc": "符合法規、標準與合約要求，例如 GDPR、PCI DSS。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-ccna",
+          "nav": "CCNA",
+          "title": "Cisco CCNA（第 4–8 個月）",
+          "note": "CCNA 的英文多半是設備指令和協定名稱，下面列的是考試大綱的主要名詞，以及 v2.0 新增的自動化與 AI 相關字。",
+          "topics": [
+            {
+              "title": "設備操作",
+              "terms": [
+                {
+                  "term": "CLI",
+                  "full": "Command-Line Interface",
+                  "zh": "命令列介面",
+                  "desc": "用打指令的方式設定 Cisco 設備，考試的實作題就在這裡。"
+                },
+                {
+                  "term": "Privileged EXEC mode",
+                  "zh": "特權執行模式",
+                  "desc": "提示字元是 #，可以查看所有設定，輸入 enable 進入。"
+                },
+                {
+                  "term": "Global configuration mode",
+                  "zh": "全域設定模式",
+                  "desc": "輸入 configure terminal 進入，修改設備設定。"
+                },
+                {
+                  "term": "running-config / startup-config",
+                  "zh": "執行中設定／開機設定",
+                  "desc": "目前生效的設定存在記憶體，要存成開機設定，重開機才不會消失。"
+                }
+              ]
+            },
+            {
+              "title": "交換",
+              "terms": [
+                {
+                  "term": "VLAN",
+                  "full": "Virtual LAN",
+                  "zh": "虛擬區域網路",
+                  "desc": "在同一台交換器上切出彼此隔離的多個網路。"
+                },
+                {
+                  "term": "Access port",
+                  "zh": "存取埠",
+                  "desc": "只屬於一個 VLAN 的交換器連接埠，通常接電腦。"
+                },
+                {
+                  "term": "Trunk (802.1Q)",
+                  "zh": "主幹埠",
+                  "desc": "同時承載多個 VLAN 的連線，用 802.1Q 標籤區分 VLAN。"
+                },
+                {
+                  "term": "MAC address table",
+                  "zh": "MAC 位址表",
+                  "desc": "交換器記錄哪個 MAC 位址在哪個連接埠的表。"
+                },
+                {
+                  "term": "STP",
+                  "full": "Spanning Tree Protocol",
+                  "zh": "生成樹協定",
+                  "desc": "封鎖多餘的路徑，避免交換器之間形成迴圈。"
+                },
+                {
+                  "term": "EtherChannel (LACP)",
+                  "full": "Link Aggregation Control Protocol",
+                  "zh": "鏈路聚合",
+                  "desc": "把多條實體線路綁成一條邏輯線路，增加頻寬與備援。"
+                },
+                {
+                  "term": "CDP / LLDP",
+                  "full": "Cisco Discovery Protocol / Link Layer Discovery Protocol",
+                  "zh": "鄰居探索協定",
+                  "desc": "讓設備知道直接相連的鄰居是誰。"
+                }
+              ]
+            },
+            {
+              "title": "路由",
+              "terms": [
+                {
+                  "term": "Routing table",
+                  "zh": "路由表",
+                  "desc": "路由器決定封包要往哪裡送的表。"
+                },
+                {
+                  "term": "Static route",
+                  "zh": "靜態路由",
+                  "desc": "管理者手動設定的路由。"
+                },
+                {
+                  "term": "Default route",
+                  "zh": "預設路由",
+                  "desc": "找不到更符合的路由時使用的路由，寫成 0.0.0.0/0。"
+                },
+                {
+                  "term": "Next hop",
+                  "zh": "下一跳",
+                  "desc": "封包要交給的下一台路由器。"
+                },
+                {
+                  "term": "OSPF",
+                  "full": "Open Shortest Path First",
+                  "zh": "開放最短路徑優先",
+                  "desc": "CCNA 的重點動態路由協定，依連線成本計算最佳路徑。"
+                },
+                {
+                  "term": "Administrative distance (AD)",
+                  "zh": "管理距離",
+                  "desc": "同一目的地有多個來源的路由時，用來比較哪個來源較可信，數字越小越優先。"
+                },
+                {
+                  "term": "Metric",
+                  "zh": "度量值",
+                  "desc": "同一種路由協定內比較路徑好壞的數值。"
+                },
+                {
+                  "term": "FHRP (HSRP)",
+                  "full": "First Hop Redundancy Protocol / Hot Standby Router Protocol",
+                  "zh": "第一跳備援協定",
+                  "desc": "讓兩台路由器共用一個虛擬閘道位址，一台壞了另一台接手。"
+                }
+              ]
+            },
+            {
+              "title": "IP 服務與安全",
+              "terms": [
+                {
+                  "term": "ACL",
+                  "full": "Access Control List",
+                  "zh": "存取控制清單",
+                  "desc": "依位址、協定或連接埠允許或拒絕流量的規則清單。"
+                },
+                {
+                  "term": "PAT",
+                  "full": "Port Address Translation",
+                  "zh": "連接埠位址轉譯",
+                  "desc": "多台主機共用一個公有 IP，用連接埠號碼區分，是最常見的 NAT 形式。"
+                },
+                {
+                  "term": "QoS",
+                  "full": "Quality of Service",
+                  "zh": "服務品質",
+                  "desc": "讓語音、視訊等重要流量優先傳送。"
+                },
+                {
+                  "term": "DHCP snooping",
+                  "zh": "DHCP 窺探",
+                  "desc": "交換器只信任指定連接埠的 DHCP 回應，擋掉假冒的 DHCP 伺服器。"
+                },
+                {
+                  "term": "DAI",
+                  "full": "Dynamic ARP Inspection",
+                  "zh": "動態 ARP 檢查",
+                  "desc": "檢查 ARP 封包，防止 ARP 欺騙。"
+                },
+                {
+                  "term": "Port security",
+                  "zh": "連接埠安全",
+                  "desc": "限制一個交換器連接埠可以接哪些或多少個 MAC 位址。"
+                },
+                {
+                  "term": "RADIUS / TACACS+",
+                  "zh": "集中驗證協定",
+                  "desc": "把設備登入的驗證集中到伺服器處理，TACACS+ 是 Cisco 設備管理常用的。"
+                }
+              ]
+            },
+            {
+              "title": "無線",
+              "terms": [
+                {
+                  "term": "SSID",
+                  "full": "Service Set Identifier",
+                  "zh": "無線網路名稱",
+                  "desc": "使用者看到的 Wi-Fi 名稱。"
+                },
+                {
+                  "term": "WLC",
+                  "full": "Wireless LAN Controller",
+                  "zh": "無線區域網路控制器",
+                  "desc": "集中管理大量無線基地台的設備。"
+                },
+                {
+                  "term": "WPA2 / WPA3",
+                  "full": "Wi-Fi Protected Access",
+                  "zh": "Wi-Fi 保護存取",
+                  "desc": "無線網路的加密與驗證標準，WPA3 較新也較安全。"
+                }
+              ]
+            },
+            {
+              "title": "自動化與 AI（v2.0 新增重點）",
+              "terms": [
+                {
+                  "term": "SDN",
+                  "full": "Software-Defined Networking",
+                  "zh": "軟體定義網路",
+                  "desc": "把網路的控制邏輯集中到控制器，用軟體統一管理。"
+                },
+                {
+                  "term": "Control plane / Data plane",
+                  "zh": "控制層／資料層",
+                  "desc": "決定封包要怎麼走的部分，以及實際轉送封包的部分。"
+                },
+                {
+                  "term": "REST API",
+                  "full": "Representational State Transfer API",
+                  "zh": "REST 應用程式介面",
+                  "desc": "用 HTTP 方法（GET、POST 等）操作網路設備或控制器。"
+                },
+                {
+                  "term": "JSON",
+                  "full": "JavaScript Object Notation",
+                  "zh": "JSON 資料格式",
+                  "desc": "API 傳資料最常用的格式，你寫 Java 應該很熟。"
+                },
+                {
+                  "term": "Ansible",
+                  "zh": "Ansible 自動化工具",
+                  "desc": "用設定檔批次設定大量設備的工具。"
+                },
+                {
+                  "term": "AIOps",
+                  "full": "Artificial Intelligence for IT Operations",
+                  "zh": "AI 智慧維運",
+                  "desc": "用 AI 分析網路資料，自動找出異常與根本原因。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "進階分支：選定方向後再看",
+      "sections": [
+        {
+          "id": "t-appsec",
+          "nav": "應用程式安全",
+          "title": "應用程式安全（BSCP → OSWE → CSSLP）",
+          "note": "從這裡開始是進階分支。BSCP 和 OSWE 偏網頁攻擊實作，CSSLP 偏安全開發流程。",
+          "topics": [
+            {
+              "title": "網頁弱點",
+              "terms": [
+                {
+                  "term": "OWASP Top 10",
+                  "full": "Open Worldwide Application Security Project",
+                  "zh": "OWASP 十大網頁風險",
+                  "desc": "OWASP 定期公布的最常見網頁應用風險清單。"
+                },
+                {
+                  "term": "Broken access control (IDOR)",
+                  "full": "Insecure Direct Object Reference",
+                  "zh": "存取控制失效",
+                  "desc": "改一下網址裡的 ID 就能看到別人的資料，這類問題的統稱。"
+                },
+                {
+                  "term": "CSRF",
+                  "full": "Cross-Site Request Forgery",
+                  "zh": "跨站請求偽造",
+                  "desc": "誘使已登入的使用者在不知情下送出請求。"
+                },
+                {
+                  "term": "SSRF",
+                  "full": "Server-Side Request Forgery",
+                  "zh": "伺服器端請求偽造",
+                  "desc": "讓伺服器替攻擊者去連內部網路或雲端中繼資料服務。"
+                },
+                {
+                  "term": "XXE",
+                  "full": "XML External Entity",
+                  "zh": "XML 外部實體注入",
+                  "desc": "利用 XML 解析器讀取伺服器檔案或發出請求。"
+                },
+                {
+                  "term": "Insecure deserialization",
+                  "zh": "不安全的反序列化",
+                  "desc": "把不可信的資料還原成物件時執行到惡意程式，Java 應用特別常見。"
+                },
+                {
+                  "term": "SSTI",
+                  "full": "Server-Side Template Injection",
+                  "zh": "伺服器端模板注入",
+                  "desc": "把程式碼注入模板引擎，在伺服器上執行。"
+                },
+                {
+                  "term": "Path traversal",
+                  "zh": "路徑穿越",
+                  "desc": "用 ../ 跳出指定資料夾讀取其他檔案。"
+                },
+                {
+                  "term": "Command injection",
+                  "zh": "指令注入",
+                  "desc": "讓應用程式把輸入當成作業系統指令執行。"
+                },
+                {
+                  "term": "Race condition",
+                  "zh": "競爭條件",
+                  "desc": "同時送出多個請求，利用處理順序的空檔繞過檢查。"
+                }
+              ]
+            },
+            {
+              "title": "測試方法與工具",
+              "terms": [
+                {
+                  "term": "Proxy / Intercept",
+                  "zh": "代理伺服器／攔截",
+                  "desc": "Burp Suite 夾在瀏覽器和網站中間，攔下請求修改後再送出。"
+                },
+                {
+                  "term": "Repeater / Intruder",
+                  "zh": "Burp 重送器／自動化攻擊工具",
+                  "desc": "Repeater 手動反覆改送同一個請求，Intruder 自動帶入大量變化。"
+                },
+                {
+                  "term": "Payload",
+                  "zh": "攻擊酬載",
+                  "desc": "送進目標用來觸發弱點的那段內容。"
+                },
+                {
+                  "term": "PoC",
+                  "full": "Proof of Concept",
+                  "zh": "概念驗證",
+                  "desc": "證明弱點可被利用的最小可行攻擊程式，OSWE 要你自己寫。"
+                },
+                {
+                  "term": "White-box / Black-box testing",
+                  "zh": "白箱測試／黑箱測試",
+                  "desc": "看得到原始碼的測試，以及只從外部測試。OSWE 是白箱。"
+                },
+                {
+                  "term": "SAST / DAST / SCA",
+                  "full": "Static / Dynamic Application Security Testing / Software Composition Analysis",
+                  "zh": "靜態／動態應用程式安全測試／軟體組成分析",
+                  "desc": "掃原始碼、掃執行中的應用、檢查第三方套件的已知漏洞。"
+                }
+              ]
+            },
+            {
+              "title": "安全開發流程（CSSLP）",
+              "terms": [
+                {
+                  "term": "SDLC / SSDLC",
+                  "full": "Software Development Life Cycle / Secure SDLC",
+                  "zh": "軟體開發生命週期／安全軟體開發生命週期",
+                  "desc": "從需求到維運的開發流程，以及在每個階段都納入安全的做法。"
+                },
+                {
+                  "term": "Threat modeling",
+                  "zh": "威脅建模",
+                  "desc": "在設計階段找出系統可能被怎麼攻擊，常用 STRIDE 分類。"
+                },
+                {
+                  "term": "Secure coding",
+                  "zh": "安全程式設計",
+                  "desc": "輸入驗證、輸出編碼、參數化查詢等寫程式的安全習慣。"
+                },
+                {
+                  "term": "SBOM",
+                  "full": "Software Bill of Materials",
+                  "zh": "軟體物料清單",
+                  "desc": "列出軟體用到的所有元件與版本，方便追蹤漏洞。"
+                },
+                {
+                  "term": "Supply chain attack",
+                  "zh": "供應鏈攻擊",
+                  "desc": "透過被入侵的第三方套件或工具攻擊下游使用者。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-attack",
+          "nav": "攻擊",
+          "title": "攻擊分支（PenTest+ → OSCP+）",
+          "topics": [
+            {
+              "title": "滲透測試流程",
+              "terms": [
+                {
+                  "term": "Rules of engagement (RoE)",
+                  "zh": "測試規則",
+                  "desc": "事先約定測試範圍、時間與禁止事項的文件，沒有它就不能測。"
+                },
+                {
+                  "term": "Scope",
+                  "zh": "測試範圍",
+                  "desc": "授權可以測試的系統與位址。"
+                },
+                {
+                  "term": "Reconnaissance",
+                  "zh": "偵察",
+                  "desc": "蒐集目標資訊，分被動（不接觸目標）與主動。"
+                },
+                {
+                  "term": "Enumeration",
+                  "zh": "列舉",
+                  "desc": "深入找出服務版本、帳號、共用資料夾等細節。"
+                },
+                {
+                  "term": "Privilege escalation",
+                  "zh": "權限提升",
+                  "desc": "從一般使用者拿到管理員或 root 權限。"
+                },
+                {
+                  "term": "Lateral movement",
+                  "zh": "橫向移動",
+                  "desc": "從一台被攻陷的主機移動到網路中的其他主機。"
+                },
+                {
+                  "term": "Pivoting",
+                  "zh": "跳板",
+                  "desc": "透過已攻陷的主機去連原本連不到的內部網路。"
+                },
+                {
+                  "term": "Reverse shell / Bind shell",
+                  "zh": "反向連線殼層／綁定殼層",
+                  "desc": "讓目標主機主動連回攻擊者，或在目標上開埠等攻擊者連入。"
+                },
+                {
+                  "term": "Post-exploitation",
+                  "zh": "後滲透",
+                  "desc": "取得存取權之後的動作，例如蒐集資料、維持存取。"
+                }
+              ]
+            },
+            {
+              "title": "Windows 網域",
+              "terms": [
+                {
+                  "term": "Active Directory (AD)",
+                  "zh": "Active Directory 目錄服務",
+                  "desc": "企業管理 Windows 帳號與電腦的系統，OSCP+ 考試必考一組 AD 環境。"
+                },
+                {
+                  "term": "Domain controller (DC)",
+                  "zh": "網域控制站",
+                  "desc": "存放 AD 資料並負責驗證的伺服器。"
+                },
+                {
+                  "term": "Kerberos",
+                  "zh": "Kerberos 驗證協定",
+                  "desc": "AD 使用的票證式驗證協定。"
+                },
+                {
+                  "term": "Kerberoasting",
+                  "zh": "Kerberoasting 攻擊",
+                  "desc": "取得服務帳號的 Kerberos 票證後離線破解密碼。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-defense",
+          "nav": "防禦",
+          "title": "防禦分支（CCNA Cybersecurity → CySA+）",
+          "topics": [
+            {
+              "title": "監控與分析",
+              "terms": [
+                {
+                  "term": "SOC",
+                  "full": "Security Operations Center",
+                  "zh": "資安監控中心",
+                  "desc": "全天候監控、分析與處理資安事件的團隊。"
+                },
+                {
+                  "term": "Triage",
+                  "zh": "分級研判",
+                  "desc": "依嚴重程度排出告警處理的先後順序。"
+                },
+                {
+                  "term": "False positive / False negative",
+                  "zh": "誤報／漏報",
+                  "desc": "沒問題卻告警，以及有問題卻沒告警。"
+                },
+                {
+                  "term": "IOC",
+                  "full": "Indicator of Compromise",
+                  "zh": "入侵指標",
+                  "desc": "代表系統可能已被入侵的跡象，例如惡意 IP、檔案雜湊值。"
+                },
+                {
+                  "term": "TTP",
+                  "full": "Tactics, Techniques, and Procedures",
+                  "zh": "戰術、技術與程序",
+                  "desc": "描述攻擊者行為模式的方式。"
+                },
+                {
+                  "term": "MITRE ATT&CK",
+                  "zh": "MITRE ATT&CK 框架",
+                  "desc": "整理真實攻擊者 TTP 的公開知識庫，防守方用來對照偵測能力。"
+                },
+                {
+                  "term": "Threat hunting",
+                  "zh": "威脅獵捕",
+                  "desc": "主動在環境中找出還沒觸發告警的攻擊。"
+                },
+                {
+                  "term": "SOAR",
+                  "full": "Security Orchestration, Automation, and Response",
+                  "zh": "資安協作、自動化與回應",
+                  "desc": "把告警處理流程自動化的平台。"
+                },
+                {
+                  "term": "Playbook",
+                  "zh": "應變劇本",
+                  "desc": "針對特定事件類型的標準處理步驟。"
+                },
+                {
+                  "term": "NetFlow",
+                  "zh": "NetFlow 流量紀錄",
+                  "desc": "記錄誰和誰、在什麼時間、傳了多少資料，不含封包內容。"
+                },
+                {
+                  "term": "Sandbox",
+                  "zh": "沙箱",
+                  "desc": "隔離的環境，用來安全地執行可疑檔案並觀察行為。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "t-mgmt",
+          "nav": "管理",
+          "title": "管理分支（CISSP → CISM）",
+          "topics": [
+            {
+              "title": "治理與風險管理",
+              "terms": [
+                {
+                  "term": "Governance",
+                  "zh": "治理",
+                  "desc": "由高層訂定方向、政策與責任，確保資安支援業務目標。"
+                },
+                {
+                  "term": "Policy / Standard / Procedure",
+                  "zh": "政策／標準／程序",
+                  "desc": "高層的原則、具體的要求、一步一步的做法，由上往下越來越細。"
+                },
+                {
+                  "term": "Control",
+                  "zh": "控制措施",
+                  "desc": "用來降低風險的手段，分行政、技術、實體三類。"
+                },
+                {
+                  "term": "Risk appetite",
+                  "zh": "風險胃納",
+                  "desc": "組織願意承擔多少風險來達成目標。"
+                },
+                {
+                  "term": "Residual risk",
+                  "zh": "殘餘風險",
+                  "desc": "採取控制措施之後仍然剩下的風險。"
+                },
+                {
+                  "term": "Asset / Data classification",
+                  "zh": "資產／資料分級",
+                  "desc": "盤點資產並依機敏程度分級，決定保護強度。"
+                },
+                {
+                  "term": "Due care / Due diligence",
+                  "zh": "應盡注意／應盡查核",
+                  "desc": "做該做的保護，以及事先查清楚該做什麼，是管理責任的法律用語。"
+                },
+                {
+                  "term": "Third-party risk",
+                  "zh": "第三方風險",
+                  "desc": "供應商或外包商帶來的資安風險。"
+                },
+                {
+                  "term": "Audit",
+                  "zh": "稽核",
+                  "desc": "由獨立單位檢查控制措施是否落實。"
+                },
+                {
+                  "term": "ISO/IEC 27001",
+                  "zh": "資訊安全管理系統標準",
+                  "desc": "國際通用的資安管理制度標準，企業可以申請驗證。"
+                },
+                {
+                  "term": "NIST CSF",
+                  "full": "NIST Cybersecurity Framework",
+                  "zh": "NIST 網路安全框架",
+                  "desc": "美國 NIST 的資安框架，2.0 版分為治理、識別、保護、偵測、回應、復原六項功能。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+{
+  "map": {
+    "label": "路線圖：共同基礎之後分成應用程式安全、攻擊、防禦、管理四條分支",
+    "base": {
+      "name": "共同基礎",
+      "note": "約 8 個月",
+      "stops": [
+        {
+          "level": "self",
+          "name": "網路基礎自學",
+          "info": "Network+ 範圍，不必考 · 4–6 週"
+        },
+        {
+          "level": "d25",
+          "name": "Security+",
+          "info": "★★½ · 2 個月"
+        },
+        {
+          "level": "d3",
+          "name": "CCNA",
+          "info": "★★★ · 4–5 個月"
+        }
+      ]
+    },
+    "fork": "↓ 拿到 CCNA 後選一條分支",
+    "branches": [
+      {
+        "name": "應用程式安全",
+        "note": "寫程式的人最有優勢",
+        "tag": "最適合你",
+        "highlight": true,
+        "stops": [
+          {
+            "level": "d4",
+            "name": "BSCP",
+            "info": "★★★★ · 2–3 個月"
+          },
+          {
+            "level": "d5",
+            "name": "OSWE",
+            "info": "★★★★★ · 4–6 個月"
+          },
+          {
+            "level": "d4",
+            "name": "CSSLP",
+            "info": "★★★★ · 需 4 年經驗"
+          }
+        ]
+      },
+      {
+        "name": "攻擊",
+        "note": "滲透測試",
+        "stops": [
+          {
+            "level": "d3",
+            "name": "PenTest+",
+            "info": "★★★ · 2–3 個月"
+          },
+          {
+            "level": "d5",
+            "name": "OSCP+",
+            "info": "★★★★★ · 4–8 個月"
+          }
+        ]
+      },
+      {
+        "name": "防禦",
+        "note": "SOC 分析",
+        "stops": [
+          {
+            "level": "d3",
+            "name": "CCNA Cybersecurity",
+            "info": "★★★ · 2–3 個月"
+          },
+          {
+            "level": "d4",
+            "name": "CySA+",
+            "info": "★★★★ · 2–3 個月"
+          }
+        ]
+      },
+      {
+        "name": "管理",
+        "note": "治理與稽核",
+        "stops": [
+          {
+            "level": "d4",
+            "name": "CISSP",
+            "info": "★★★★ · 需 5 年經驗"
+          },
+          {
+            "level": "d4",
+            "name": "CISM",
+            "info": "★★★★ · 需 5 年經驗"
+          }
+        ]
+      }
+    ],
+    "legend": {
+      "low": "難度低",
+      "high": "難度高",
+      "note": "· 虛線框代表只要讀、不必考"
+    }
+  },
+  "certifications": [
+    {
+      "level": "d25",
+      "name": "CompTIA Security+（SY0-801）",
+      "branch": "共同基礎",
+      "stars": "★★½",
+      "prep": "2 個月",
+      "fee": "439",
+      "feeIsNumber": true,
+      "experience": "建議 2 年，非強制"
+    },
+    {
+      "level": "d3",
+      "name": "Cisco CCNA（200-301）",
+      "branch": "共同基礎",
+      "stars": "★★★",
+      "prep": "4–5 個月",
+      "fee": "300",
+      "feeIsNumber": true,
+      "experience": "無"
+    },
+    {
+      "level": "d4",
+      "name": "PortSwigger BSCP",
+      "branch": "應用程式安全",
+      "stars": "★★★★",
+      "prep": "2–3 個月",
+      "fee": "見官網，需 Burp Suite Professional 訂閱",
+      "feeIsNumber": false,
+      "experience": "無"
+    },
+    {
+      "level": "d5",
+      "name": "OffSec OSWE（WEB-300）",
+      "branch": "應用程式安全",
+      "stars": "★★★★★",
+      "prep": "4–6 個月",
+      "fee": "1,499 起（課程含一次考試）",
+      "feeIsNumber": true,
+      "experience": "無，建議先有滲透測試基礎"
+    },
+    {
+      "level": "d4",
+      "name": "ISC2 CSSLP",
+      "branch": "應用程式安全",
+      "stars": "★★★★",
+      "prep": "2–3 個月",
+      "fee": "599",
+      "feeIsNumber": true,
+      "experience": "4 年，可先考"
+    },
+    {
+      "level": "d3",
+      "name": "CompTIA PenTest+（PT0-003）",
+      "branch": "攻擊",
+      "stars": "★★★",
+      "prep": "2–3 個月",
+      "fee": "439",
+      "feeIsNumber": true,
+      "experience": "建議 3–4 年，非強制"
+    },
+    {
+      "level": "d5",
+      "name": "OffSec OSCP+（PEN-200）",
+      "branch": "攻擊",
+      "stars": "★★★★★",
+      "prep": "4–8 個月",
+      "fee": "1,699 單考",
+      "feeIsNumber": true,
+      "experience": "無"
+    },
+    {
+      "level": "d3",
+      "name": "CCNA Cybersecurity（200-201 CBROPS）",
+      "branch": "防禦",
+      "stars": "★★★",
+      "prep": "2–3 個月",
+      "fee": "300",
+      "feeIsNumber": true,
+      "experience": "無"
+    },
+    {
+      "level": "d4",
+      "name": "CompTIA CySA+（CS0-004）",
+      "branch": "防禦",
+      "stars": "★★★★",
+      "prep": "2–3 個月",
+      "fee": "439",
+      "feeIsNumber": true,
+      "experience": "建議約 4 年，非強制"
+    },
+    {
+      "level": "d4",
+      "name": "ISC2 CISSP",
+      "branch": "管理",
+      "stars": "★★★★",
+      "prep": "3–6 個月",
+      "fee": "749",
+      "feeIsNumber": true,
+      "experience": "5 年，可先考"
+    },
+    {
+      "level": "d4",
+      "name": "ISACA CISM",
+      "branch": "管理",
+      "stars": "★★★★",
+      "prep": "2–4 個月",
+      "fee": "575 會員／760 非會員",
+      "feeIsNumber": true,
+      "experience": "5 年，其中 3 年管理"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plan",
+      "nav": "建議時程",
+      "title": "建議時程：約 17 個月拿到應用安全的高階實作證照",
+      "blocks": [
+        {
+          "type": "text",
+          "html": "以全職工作、每週讀 8 到 10 小時估算。時間是我的估計，你可以依進度調整。"
+        },
+        {
+          "type": "plan",
+          "steps": [
+            {
+              "when": "第 1 個月",
+              "title": "網路基礎自學（Network+ 範圍）",
+              "text": "補子網路切割、路由與交換、DNS、DHCP、NAT。你已懂 IP 和 VPN，用免費影片或教材讀完即可，不必花 399 美元考 Network+。"
+            },
+            {
+              "when": "第 2–3 個月",
+              "title": "CompTIA Security+（SY0-801）",
+              "text": "密碼學、身分驗證、網頁攻擊這些章節和你的開發經驗重疊，通常比純新手讀得快。"
+            },
+            {
+              "when": "第 4–8 個月",
+              "title": "Cisco CCNA（200-301 v2.0）",
+              "text": "這是你最大的缺口，也是最花時間的一關。多做 Packet Tracer 或模擬器實作。2027 年 2 月 3 日起只考 v2.0，請直接用 v2.0 教材。"
+            },
+            {
+              "when": "第 9–11 個月",
+              "title": "Burp Suite Certified Practitioner（BSCP）",
+              "text": "4 小時實作，攻破兩個刻意留有弱點的網頁應用。先把 PortSwigger 免費的 Web Security Academy 練習題做完。"
+            },
+            {
+              "when": "第 12–17 個月",
+              "title": "OffSec OSWE（WEB-300）",
+              "text": "白箱測試：讀原始碼找出弱點並寫出攻擊程式，課程涵蓋 Java。這是最能發揮你開發背景的高階證照。"
+            },
+            {
+              "when": "年資滿 4 年",
+              "title": "ISC2 CSSLP",
+              "text": "證明你懂安全軟體開發生命週期。你的開發年資是否能計入，要看工作內容是否落在 CSSLP 的八大領域，由 ISC2 審核。經驗不足可以先考，再用 5 年補足。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "html": "想更快轉做應用程式安全的話，可以把 CCNA 移到 BSCP 之後，先用開發背景拿到應用安全證照。"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "nav": "總覽表",
+      "title": "證照總覽",
+      "blocks": [
+        {
+          "type": "certTable",
+          "headers": [
+            "證照（考試代碼）",
+            "分支",
+            "難度",
+            "準備時間（估計）",
+            "考試費（USD）",
+            "經驗門檻"
+          ]
+        },
+        {
+          "type": "note",
+          "html": "CompTIA 價格是官方定價，取自 2026 年 11 月更新的第三方整理；ISACA 官網查詢時正在維護，CISM 資料來自第三方整理，報名前請再核對。難度與準備時間是我的估計。"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "nav": "共同基礎",
+      "title": "共同基礎：先補網路，再拿兩張最常被要求的證照",
+      "blocks": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "網路基礎自學，不考 Network+",
+              "text": "Network+（N10-009，定價 399 美元）的內容幾乎都包含在 CCNA 裡。你已有 IT 工作背景，讀完它的範圍就好，把錢和時間留給 CCNA。",
+              "note": "若你想要一張證照先建立信心，Network+ 仍是合理選擇，官方預估 2027 年改版。"
+            },
+            {
+              "title": "CompTIA Security+（SY0-801）",
+              "list": [
+                "2026 年 11 月 17 日上市，舊版 SY0-701 英文版 2027 年 6 月 11 日退場。",
+                "最多 90 題、90 分鐘，750 分（滿分 900）及格。",
+                "國際上最通行的入門資安證照，很多企業徵才直接指名。"
+              ]
+            },
+            {
+              "title": "Cisco CCNA（200-301）",
+              "list": [
+                "v1.1 最後應考日 2027 年 2 月 2 日，v2.0 從 2 月 3 日開始，代碼不變。",
+                "v2.0 新增占 10% 的「AI 與網路維運管理」，並加重排錯情境題，120 分鐘。",
+                "考試費 300 美元，沒有先修要求。"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "html": "ISC2 CC（199 美元）是更簡單的入門證照，你已有 IT 背景，可以跳過。",
+          "spaced": true
+        }
+      ]
+    },
+    {
+      "id": "appsec",
+      "nav": "應用程式安全",
+      "title": "應用程式安全：讓 Java 經驗變成優勢",
+      "blocks": [
+        {
+          "type": "text",
+          "html": "應用安全工程師要讀程式碼、找弱點、教開發團隊修。這些工作本來就是你的日常，所以這條分支起步最快，也最少被網路基礎卡住。"
+        },
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "BSCP",
+              "list": [
+                "Burp Suite 開發商 PortSwigger 的實作考試，4 小時內攻破兩個網頁應用。",
+                "要有有效的 Burp Suite Professional 訂閱才能考，考試費請見官網。",
+                "先做 Web Security Academy 練習題，是業界公認的網頁滲透入門標準。"
+              ]
+            },
+            {
+              "title": "OffSec OSWE（WEB-300）",
+              "list": [
+                "48 小時監考實作，白箱審查原始碼並寫出攻擊程式，課程涵蓋 JavaScript、PHP、Java、C#。",
+                "課程加一次考試 90 天特價 1,499 美元；Learn One 年訂閱含兩次考試，特價 2,199 美元，會自動續訂。",
+                "官方建議先有 PEN-200（OSCP+）程度，實務上 BSCP 加上開發背景也能銜接。"
+              ]
+            },
+            {
+              "title": "ISC2 CSSLP",
+              "list": [
+                "證明你能把安全落實在軟體開發生命週期，偏向資深工程師或安全架構師。",
+                "考試費 599 美元；需 4 年相關經驗，資訊相關學位可抵 1 年。",
+                "可以先考過成為 Associate of ISC2，再用 5 年補足經驗。"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "html": "OffSec 另有入門的 OSWA（WEB-200，24 小時實作），可當 BSCP 的替代或補充。",
+          "spaced": true
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "nav": "其他分支",
+      "title": "其他三條分支",
+      "blocks": [
+        {
+          "type": "cards",
+          "cards": [
+            {
+              "title": "攻擊：PenTest+ → OSCP+",
+              "list": [
+                "PenTest+（PT0-003）：最多 90 題、165 分鐘，750 分及格，當作滲透測試理論篇。",
+                "OSCP+：24 小時實作，3 台獨立機器加 1 組 AD 環境；效期 3 年，原 OSCP 不過期。",
+                "想做全方位滲透測試而不只網頁，選這條。"
+              ]
+            },
+            {
+              "title": "防禦：CCNA Cybersecurity → CySA+",
+              "list": [
+                "CCNA Cybersecurity 原名 CyberOps Associate，2026 年 2 月改名，考試仍是 200-201 CBROPS v1.2。",
+                "CySA+（CS0-004）2026 年 6 月 23 日上市，最多 85 題、165 分鐘；舊版 CS0-003 英文版 2026 年 12 月 22 日退場。"
+              ]
+            },
+            {
+              "title": "管理：CISSP → CISM",
+              "list": [
+                "CISSP：八大領域中至少兩項、合計 5 年經驗；學位或核准證照可抵 1 年，ISC2 在 2026 年 4 月 1 日更新了抵免清單。可先考，再用 6 年補經驗。",
+                "CISM：申請前 10 年內 5 年資安經驗，其中 3 年管理；可先考，5 年內補足。"
+              ]
+            },
+            {
+              "title": "其他常見選項",
+              "list": [
+                "EC-Council CEH v13：125 題、4 小時選擇題。人資常列，但實作成分不如 OSCP+，自學報考需 2 年經驗。",
+                "GIAC（如 GSEC、GCIH）：評價高，不含 SANS 課程單考 999 美元。",
+                "CompTIA SecurityX：偏技術的高階選項，定價 544 美元。",
+                "ISC2 SSCP：249 美元，管理分支的過渡證照。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dates",
+      "nav": "版本切換日",
+      "title": "版本切換日",
+      "blocks": [
+        {
+          "type": "dates",
+          "items": [
+            {
+              "date": "2026 年 12 月 22 日",
+              "text": "CySA+ CS0-003 英文版退場。"
+            },
+            {
+              "date": "2027 年 2 月 3 日",
+              "text": "CCNA 改考 v2.0。"
+            },
+            {
+              "date": "2027 年 6 月 11 日",
+              "text": "Security+ SY0-701 英文版退場，之後只有 SY0-801。"
+            },
+            {
+              "date": "2027 年（官方預估）",
+              "text": "Network+ N10-009 改版。"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "html": "買考券前，請確認教材對應的版本。"
+        }
+      ]
+    },
+    {
+      "id": "taiwan",
+      "nav": "在台灣報考",
+      "title": "在台灣報考",
+      "blocks": [
+        {
+          "type": "dates",
+          "items": [
+            {
+              "text": "CompTIA 與 ISC2 透過 Pearson VUE 報名，Cisco 也使用 Pearson VUE；ISACA 的 CISM 由 PSI 報名；OffSec 與 PortSwigger 是線上監考。"
+            },
+            {
+              "text": "以上是美國定價，ISC2 表示費用與稅金依應考地點而定，以結帳頁為準。"
+            },
+            {
+              "text": "官方列出的考試語言沒有中文，建議直接用英文教材準備。"
+            },
+            {
+              "text": "CompTIA 考券常有第三方折扣，OffSec 也常有限時特價；只向官方商店或官方認可的合作夥伴購買。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "nav": "資料來源",
+      "title": "資料來源",
+      "blocks": [
+        {
+          "type": "note",
+          "html": "以下頁面於 2026 年 12 月查閱。"
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "name": "CompTIA Security+ V8",
+              "url": "https://www.comptia.org/en/certifications/security/v8/"
+            },
+            {
+              "name": "CompTIA Security+ V7（退場日）",
+              "url": "https://www.comptia.org/en/certifications/security/v7/"
+            },
+            {
+              "name": "CompTIA Network+",
+              "url": "https://www.comptia.org/en-em/certifications/network/"
+            },
+            {
+              "name": "CompTIA CySA+ V4",
+              "url": "https://www.comptia.org/en/certifications/cybersecurity-analyst/v4/"
+            },
+            {
+              "name": "CompTIA CySA+ V3（退場日）",
+              "url": "https://www.comptia.org/en/certifications/cybersecurity-analyst/v3/"
+            },
+            {
+              "name": "CompTIA PenTest+",
+              "url": "https://www.comptia.org/en/certifications/pentest/"
+            },
+            {
+              "name": "StationX：CompTIA 定價整理",
+              "url": "https://app.stationx.net/articles/comptia-certifications-cost"
+            },
+            {
+              "name": "Cisco 200-301 CCNA",
+              "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html"
+            },
+            {
+              "name": "Cisco CCNA v2.0 考試大綱",
+              "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf"
+            },
+            {
+              "name": "CBT Nuggets：CCNA 2.0 切換日",
+              "url": "https://www.cbtnuggets.com/blog/ccna-2-0-what-s-new-and-how-to-prepare"
+            },
+            {
+              "name": "Cisco Cybersecurity Associate（200-201）",
+              "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/associate/exams-and-training.html"
+            },
+            {
+              "name": "Cisco Blog：改名 CCNA Cybersecurity",
+              "url": "https://blogs.cisco.com/?p=473181"
+            },
+            {
+              "name": "ISC2 考試價格",
+              "url": "https://www.isc2.org/Register-For-Exam/ISC2-Exam-Pricing"
+            },
+            {
+              "name": "ISC2 CISSP 資格",
+              "url": "https://www.isc2.org/landing/cissp-one-constant"
+            },
+            {
+              "name": "ISC2 CISSP 經驗抵免更新",
+              "url": "https://www.isc2.org/insights/2026/05/cissp-experiene-waiver-updates"
+            },
+            {
+              "name": "ISC2 CSSLP 經驗要求",
+              "url": "https://www.isc2.org/certifications/csslp/experience-requirements"
+            },
+            {
+              "name": "OffSec PEN-200／OSCP+",
+              "url": "https://www.offsec.com/pwk-oscp"
+            },
+            {
+              "name": "OffSec WEB-300／OSWE",
+              "url": "https://www.offsec.com/awae-oswe"
+            },
+            {
+              "name": "OffSec WEB-200／OSWA",
+              "url": "https://www.offsec.com/web200-oswa/"
+            },
+            {
+              "name": "PortSwigger BSCP 考試說明",
+              "url": "https://portswigger.net/web-security/certification/how-it-works"
+            },
+            {
+              "name": "Infosec Institute：CISM 費用與資格",
+              "url": "https://www.infosecinstitute.com/resources/cism/cism-certification-cost-requirements/"
+            },
+            {
+              "name": "CISM 報名與費用整理",
+              "url": "https://open-exam-prep.com/study-guides/cism/cism-orientation-and-2026-exam-facts/registration-scheduling-and-fees"
+            },
+            {
+              "name": "EC-Council CEH v13",
+              "url": "https://iclass.eccouncil.org/our-courses/certified-ethical-hacker-ceh/"
+            },
+            {
+              "name": "Infosec Institute：CEH 報考資格",
+              "url": "https://infosecinstitute.com/resources/ceh/the-ceh-exam-application-process-rules-and-eligibility/"
+            },
+            {
+              "name": "GIAC 考試價格",
+              "url": "https://www.giac.org/pricing/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,676 @@
+{
+  "title": "學習資源",
+  "intro": "依路線圖上的每張證照整理官方教材、課程與書、實作環境，以及樣題與模擬考。每一項都標出免費或付費，連結都在 2026 年 12 月 11 日從官方或出版方頁面確認過。",
+  "why": {
+    "id": "res-why",
+    "nav": "為什麼沒有真題",
+    "title": "為什麼沒有歷屆真題",
+    "text": "這些考試都要求考生簽署保密協議，網路上流傳的「真題」或外洩題庫違反協議，被查到可能被撤銷證照或禁考。所以每張證照改列官方樣題、官方模擬考與業界常用的模擬題庫，這些最接近正式考試的題型與難度。"
+  },
+  "legend": "價格以美元計，會變動，購買前請看官網。",
+  "groups": [
+    {
+      "title": "入門三關：資源最多，也最先用到",
+      "note": "這三關是你接下來 8 個月的主力，所以每張都附上建議讀書順序，以及影片、書、實作、社群和模擬考的完整選項。後面的進階證照市場小、資源少，只列精選。",
+      "cards": [
+        {
+          "id": "res-net",
+          "nav": "網路基礎",
+          "title": "網路基礎自學（第 1 個月）",
+          "wide": true,
+          "start": "你已經懂 IP 和 VPN，缺的是子網路切割和「封包實際長什麼樣子」。最好的起點是用 Wireshark 抓你自己 Java 服務的 HTTP、DNS、TLS 流量，把課本上的協定和你每天寫的程式對起來。",
+          "steps": [
+            "看 Professor Messer 的 Network+ 影片，先挑 OSI 模型、TCP 與 UDP、DNS、DHCP、NAT、子網路這幾章。",
+            "每天花 15 分鐘練子網路切割：先看 Subnetting Mastery 影片學方法，再用 SubnetIPv4.com 出題練到不用想。",
+            "裝 Wireshark，抓自己程式的連線，對照影片裡的協定欄位。",
+            "裝 Packet Tracer，接出第一個有兩台交換器、一台路由器的小網路。",
+            "做 CompTIA Network+ 官方樣題，確認沒有漏洞再進 Security+。"
+          ],
+          "columns": [
+            [
+              {
+                "title": "影片與互動課程",
+                "items": [
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "Professor Messer Network+ N10-009 影片課",
+                    "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/",
+                    "text": "87 支影片全部免費，筆記另售。"
+                  },
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "Practical Networking：Subnetting Mastery",
+                    "url": "https://www.practicalnetworking.net/series/subnetting/subnetting/",
+                    "text": "7 集子網路切割影片，從零講到會算。"
+                  },
+                  {
+                    "tags": [
+                      "free",
+                      "off"
+                    ],
+                    "name": "Cisco Networking Academy：Networking Basics",
+                    "url": "https://www.netacad.com/courses/networking-basics",
+                    "text": "Cisco 官方的免費線上入門課，也是之後 CCNA 課程的前一階。"
+                  },
+                  {
+                    "name": "TryHackMe Pre Security 學習路徑",
+                    "url": "https://tryhackme.com/path/outline/presecurity",
+                    "text": "約 19 小時、31 個實作 lab，涵蓋網路、網頁運作和 Linux。需註冊，頁面沒寫是否全部免費。"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "工具與練習",
+                "items": [
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "SubnetIPv4.com",
+                    "url": "https://subnetipv4.com/",
+                    "text": "隨機出子網路題目，算網路位址、第一台和最後一台主機、廣播位址。"
+                  },
+                  {
+                    "name": "SubnettingPractice.com",
+                    "url": "https://subnettingpractice.com/",
+                    "text": "文字題、圖解題、IPv6 與二進位換算練習，附計算機可對答案。"
+                  },
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "Wireshark",
+                    "url": "https://www.wireshark.org/",
+                    "text": "開源的封包分析工具，抓自己程式的流量來學協定。"
+                  },
+                  {
+                    "tags": [
+                      "free",
+                      "off"
+                    ],
+                    "name": "Cisco Packet Tracer",
+                    "url": "https://www.netacad.com/cisco-packet-tracer",
+                    "text": "網路模擬器，之後準備 CCNA 也會一直用到。"
+                  }
+                ]
+              }
+            ]
+          ],
+          "practice": [
+            {
+              "tags": [
+                "free",
+                "off"
+              ],
+              "name": "CompTIA Network+ V9 樣題",
+              "url": "https://www.comptia.org/en/certifications/network/practice-questions/",
+              "text": "10 題附解答，用來檢查自學有沒有漏洞。"
+            }
+          ]
+        },
+        {
+          "id": "res-secplus",
+          "nav": "Security+",
+          "title": "CompTIA Security+（第 2–3 個月）",
+          "wide": true,
+          "start": "密碼學、身分驗證、注入與 XSS 這些章節和你的開發經驗重疊，可以讀快一點。把時間留給開發者比較陌生的治理、風險管理、合規和事件回應。",
+          "steps": [
+            "先做 CompTIA 的 V8 官方樣題當作前測，找出自己的弱項。",
+            "把 Professor Messer 的 SY0-801 免費影片看完一輪，弱項章節看兩次。",
+            "選一本教材補細節：Sybex 學習指南或 CompTIA 官方 CertMaster 電子書擇一。",
+            "每月參加一次 Messer 的免費線上讀書會，把不懂的地方問掉。",
+            "最後 2 到 3 週刷模擬題庫，分數穩定在 85% 左右再報名（這是常見的經驗值，不是官方標準）。"
+          ],
+          "columns": [
+            [
+              {
+                "title": "影片與教材",
+                "items": [
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "Professor Messer SY0-801 課程頁",
+                    "url": "https://www.professormesser.com/sy0-801-certification-course/",
+                    "text": "新版 V8 影片課，頁面標示 100% 免費；筆記與模擬考是付費的 Success Bundle。"
+                  },
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "Professor Messer SY0-701 影片課",
+                    "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",
+                    "text": "舊版 V7，V8 影片看不懂時可以當補充。"
+                  },
+                  {
+                    "tags": [
+                      "paid",
+                      "off"
+                    ],
+                    "name": "CompTIA Security+ V8 官方頁",
+                    "url": "https://www.comptia.org/en/certifications/security/v8/",
+                    "text": "官方 CertMaster 電子書、實作 Labs 與題庫從這裡選購，可以單買也有組合。"
+                  },
+                  {
+                    "tags": [
+                      "paid"
+                    ],
+                    "name": "Sybex《CompTIA Security+ Study Guide: Exam SY0-801》",
+                    "text": "Chapple 等人著，Wiley 2026 年 11 月出版，是最常見的 Security+ 自學書。"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "實作與社群",
+                "items": [
+                  {
+                    "name": "TryHackMe Pre Security 學習路徑",
+                    "url": "https://tryhackme.com/path/outline/presecurity",
+                    "text": "沒做過的話，用它的攻擊與防禦、網頁運作章節補實際操作。"
+                  },
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "Professor Messer 讀書會與聊天室",
+                    "url": "https://www.professormesser.com/sy0-801-certification-course/",
+                    "text": "每月一次免費線上問答，會後有重播，另有 24 小時聊天室和每週小測驗。"
+                  }
+                ]
+              }
+            ]
+          ],
+          "practice": [
+            {
+              "tags": [
+                "free",
+                "off"
+              ],
+              "name": "CompTIA Security+ V8 樣題",
+              "url": "https://www.comptia.org/en/certifications/security/v8/practice-questions/",
+              "text": "17 題附解答，對應你要考的 SY0-801，適合當前測。"
+            },
+            {
+              "tags": [
+                "paid"
+              ],
+              "name": "Dion Training SY0-801 模擬考題庫",
+              "url": "https://www.diontraining.com/products/comptia-security-sy0-801-practice-exam-pack",
+              "text": "29.99 美元，1,100 多題附解析，含實作題（PBQ）練習，可無限次重考，期限 12 個月。"
+            },
+            {
+              "tags": [
+                "paid"
+              ],
+              "name": "Professor Messer Security+ 模擬考",
+              "url": "https://www.professormesser.com/sy0-801-certification-course/",
+              "text": "SY0-801 版，包在 Success Bundle 裡，頁面沒列單價。"
+            }
+          ]
+        },
+        {
+          "id": "res-ccna",
+          "nav": "CCNA",
+          "title": "Cisco CCNA（第 4–8 個月）",
+          "wide": true,
+          "start": "這是你最大的缺口，資源也最多，重點是多動手而不是背指令。注意 2027 年 2 月 3 日起只考 v2.0：Cisco Press 把現有的官方教科書第 2 版歸在 v1.1，作者 Wendell Odom 在部落格說對應 v2.0 的第 3 版預計 2026 年底到 2027 年初出版。所以我建議先用免費影片和 Packet Tracer 打底，等第 3 版出來再買書。",
+          "steps": [
+            "每天看 1 支 Jeremy's IT Lab 影片，當天做完對應的 Packet Tracer lab。",
+            "同步用 Anki 單字卡背埠號、指令和各種預設值，每天 10 分鐘。",
+            "子網路切割持續練，到 CCNA 階段要能心算。",
+            "官方教科書第 3 版出版後，用它補細節，並做 Odom 部落格的設定練習。",
+            "對照 v2.0 考試大綱，補新增的 AI 與網路維運章節。",
+            "最後一個月做 Boson ExSim-Max 模擬考，看解析補弱點。"
+          ],
+          "columns": [
+            [
+              {
+                "title": "影片與課程",
+                "items": [
+                  {
+                    "tags": [
+                      "free",
+                      "paid"
+                    ],
+                    "name": "Jeremy's IT Lab CCNA 課程",
+                    "url": "https://courses.jeremysitlab.com/p/ccna",
+                    "text": "最受推薦的免費 CCNA 影片，在 YouTube 免費看；69 美元完整版加上講義、Anki 單字卡與 Packet Tracer 實作檔。部分課程標示 v1.1。"
+                  },
+                  {
+                    "tags": [
+                      "free",
+                      "off"
+                    ],
+                    "name": "Cisco Networking Academy：CCNA Introduction to Networks",
+                    "url": "https://www.netacad.com/courses/ccna-introduction-networks",
+                    "text": "官方 CCNA 三門課的第一門，下一門是 <a href=\"https://www.netacad.com/courses/ccna-switching-routing-wireless-essentials\">Switching, Routing, and Wireless Essentials</a>。Cisco 官方頁寫明 Networking Academy 課程免費。"
+                  },
+                  {
+                    "tags": [
+                      "off"
+                    ],
+                    "name": "Cisco CCNA 考試與訓練頁",
+                    "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/exams-and-training.html",
+                    "text": "Cisco U. 學習路徑（付費）、Cisco Learning Network 社群（免費）都從這裡進入。"
+                  }
+                ]
+              },
+              {
+                "title": "書",
+                "items": [
+                  {
+                    "tags": [
+                      "paid"
+                    ],
+                    "name": "CCNA 200-301 Official Cert Guide Library 第 2 版",
+                    "url": "https://www.pearson.com/en-us/subject-catalog/p/ccna-200-301-official-cert-guide-library/P200000011294",
+                    "text": "Cisco Press 官方教科書，電子書 66.99 美元，對應 v1.1。"
+                  },
+                  {
+                    "tags": [
+                      "free"
+                    ],
+                    "name": "CertSkills（Wendell Odom 的部落格）",
+                    "url": "https://www.certskills.com/",
+                    "text": "官方教科書作者的部落格，有 v2.0 改版說明、第 3 版出版消息，以及配合教科書的設定練習與子網路練習。"
+                  },
+                  {
+                    "tags": [
+                      "free",
+                      "off"
+                    ],
+                    "name": "CCNA v2.0 考試大綱",
+                    "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf",
+                    "text": "任何教材都要拿來對照的清單。"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "實作",
+                "items": [
+                  {
+                    "tags": [
+                      "free",
+                      "off"
+                    ],
+                    "name": "Cisco Packet Tracer",
+                    "url": "https://www.netacad.com/cisco-packet-tracer",
+                    "text": "大部分 CCNA 實作都能在這裡完成。"
+                  },
+                  {
+                    "tags": [
+                      "free",
+                      "off"
+                    ],
+                    "name": "Cisco Modeling Labs Free",
+                    "url": "https://developer.cisco.com/docs/modeling-labs/cml-free/",
+                    "text": "跑真正的 Cisco 系統映像，免費版最多同時 5 台網路設備，需要 Cisco 帳號。Packet Tracer 不夠用時再裝。"
+                  },
+                  {
+                    "name": "CertSkills 設定練習",
+                    "url": "https://www.certskills.com/",
+                    "text": "依教科書章節設計的 OSPF、IPv6、ACL、NAT 等設定題，模仿考試的實作題流程。"
+                  },
+                  {
+                    "name": "SubnettingPractice.com",
+                    "url": "https://subnettingpractice.com/",
+                    "text": "CCNA 程度的子網路與 VLSM 題目。"
+                  }
+                ]
+              }
+            ]
+          ],
+          "practice": [
+            {
+              "tags": [
+                "paid"
+              ],
+              "name": "Boson ExSim-Max for 200-301 CCNA",
+              "url": "https://marketplace.boson.com/practice-exam/200-301-cisco-ccna-practice-exam",
+              "text": "4 回完整模擬考共 356 題，業界最常推薦的 CCNA 題庫。價格與是否已更新到 v2.0 頁面沒寫，買前請確認。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "進階證照：精選",
+      "note": "走到這裡你已經知道怎麼自學，所以每張只列官方教材、最好的實作環境和模擬考。",
+      "cards": [
+        {
+          "id": "res-bscp",
+          "nav": "BSCP",
+          "title": "Burp Suite Certified Practitioner（BSCP）",
+          "highlight": true,
+          "lists": [
+            {
+              "title": "教材",
+              "items": [
+                {
+                  "tags": [
+                    "free",
+                    "off"
+                  ],
+                  "name": "PortSwigger Web Security Academy",
+                  "url": "https://portswigger.net/web-security",
+                  "text": "官方寫明 100% 免費，註冊帳號可記錄進度。"
+                },
+                {
+                  "tags": [
+                    "free",
+                    "off"
+                  ],
+                  "name": "Web Security Academy 學習路徑",
+                  "url": "https://portswigger.net/web-security/learning-path",
+                  "text": "30 多個主題、兩百多個實作 lab，照順序做。"
+                }
+              ]
+            },
+            {
+              "title": "實作",
+              "items": [
+                {
+                  "tags": [
+                    "free"
+                  ],
+                  "name": "OWASP WebGoat",
+                  "url": "https://owasp.org/www-project-webgoat/",
+                  "text": "用 Java 寫的教學用弱點網站，你可以直接讀它的原始碼。"
+                },
+                {
+                  "tags": [
+                    "free"
+                  ],
+                  "name": "OWASP Juice Shop",
+                  "url": "https://owasp.org/www-project-juice-shop/",
+                  "text": "Node.js 與 Angular 寫的弱點網站，涵蓋 OWASP Top 10，有計分板。"
+                }
+              ]
+            }
+          ],
+          "practice": [
+            {
+              "tags": [
+                "off"
+              ],
+              "name": "BSCP 官方模擬考",
+              "url": "https://portswigger.net/web-security/certification/practice-exam",
+              "text": "2 小時、題型和正式考試相同，可無限次重考，需登入 PortSwigger 帳號。官方建議先把 Practitioner 等級的 lab 不看解答做完。"
+            }
+          ],
+          "note": "正式考試要有 Burp Suite Professional 訂閱，模擬考時也建議用 Pro 版練。"
+        },
+        {
+          "id": "res-oswe",
+          "nav": "OSWE",
+          "title": "OffSec OSWE",
+          "highlight": true,
+          "lists": [
+            {
+              "title": "課程",
+              "items": [
+                {
+                  "tags": [
+                    "paid",
+                    "off"
+                  ],
+                  "name": "OffSec WEB-300",
+                  "url": "https://www.offsec.com/courses/web-300/",
+                  "text": "含實作 lab 與 20 個 Challenge Lab。課程加一次考試 90 天 1,499 美元；Learn One 一年含兩次考試 2,199 美元，會自動續訂。"
+                },
+                {
+                  "tags": [
+                    "paid",
+                    "off"
+                  ],
+                  "name": "OffSec WEB-200（OSWA）",
+                  "url": "https://www.offsec.com/courses/web-200/",
+                  "text": "較入門的黑箱網頁測試課，有 9 個 Challenge Lab，可以當 BSCP 和 OSWE 之間的過渡。"
+                }
+              ]
+            },
+            {
+              "title": "實作",
+              "items": [
+                {
+                  "tags": [
+                    "free"
+                  ],
+                  "name": "OWASP WebGoat",
+                  "url": "https://owasp.org/www-project-webgoat/",
+                  "text": "開源的 Java 弱點網站，適合練習 OSWE 要求的白箱讀碼。"
+                }
+              ]
+            }
+          ],
+          "practice": [
+            {
+              "tags": [
+                "paid",
+                "off"
+              ],
+              "text": "OffSec 沒有公開的 OSWE 模擬考，WEB-300 的 20 個 Challenge Lab 是官方用來準備考試的練習。"
+            }
+          ]
+        },
+        {
+          "id": "res-csslp",
+          "nav": "CSSLP",
+          "title": "ISC2 CSSLP",
+          "highlight": true,
+          "lists": [
+            {
+              "title": "教材與課程",
+              "items": [
+                {
+                  "tags": [
+                    "off"
+                  ],
+                  "name": "ISC2 CSSLP 自學資源",
+                  "url": "https://www.isc2.org/certifications/csslp/csslp-self-study-resources",
+                  "text": "考試大綱、官方線上自學課程（付費），以及免費的互動式單字卡。"
+                },
+                {
+                  "tags": [
+                    "free"
+                  ],
+                  "name": "NIST 安全軟體開發框架（SSDF，SP 800-218）",
+                  "url": "https://csrc.nist.gov/projects/ssdf",
+                  "text": "美國政府的安全開發實務標準，和 CSSLP 的開發生命週期觀念高度重疊。"
+                }
+              ]
+            }
+          ],
+          "practice": [
+            {
+              "tags": [
+                "free",
+                "off"
+              ],
+              "text": "ISC2 自學資源頁沒有列出 CSSLP 模擬考，官方的免費練習是上面那頁的單字卡。"
+            }
+          ]
+        },
+        {
+          "id": "res-attack",
+          "nav": "攻擊",
+          "title": "攻擊：PenTest+ → OSCP+",
+          "lists": [
+            {
+              "title": "課程與練習平台",
+              "items": [
+                {
+                  "tags": [
+                    "paid",
+                    "off"
+                  ],
+                  "name": "OffSec PEN-200",
+                  "url": "https://www.offsec.com/courses/pen-200/",
+                  "text": "OSCP+ 官方課程，含 9 個 Challenge Lab。"
+                },
+                {
+                  "tags": [
+                    "free",
+                    "paid"
+                  ],
+                  "name": "TryHackMe",
+                  "url": "https://tryhackme.com/pricing",
+                  "text": "有免費方案，Jr Penetration Tester 與 Offensive Pentesting 路徑需付費訂閱。"
+                },
+                {
+                  "tags": [
+                    "free",
+                    "paid"
+                  ],
+                  "name": "Hack The Box Academy",
+                  "url": "https://academy.hackthebox.com/",
+                  "text": "可免費註冊，Penetration Tester 職涯路徑偏實戰。"
+                }
+              ]
+            }
+          ],
+          "practice": [
+            {
+              "tags": [
+                "free",
+                "off"
+              ],
+              "name": "CompTIA PenTest+ V3 樣題",
+              "url": "https://www.comptia.org/en/certifications/pentest/practice-questions/",
+              "text": "10 題附解答。"
+            },
+            {
+              "tags": [
+                "paid",
+                "off"
+              ],
+              "text": "PEN-200 裡有 3 個 Challenge Lab 刻意仿照 OSCP+ 考試環境，是最接近正式考試的練習。"
+            },
+            {
+              "tags": [
+                "free",
+                "paid",
+                "off"
+              ],
+              "name": "OffSec Proving Grounds",
+              "url": "https://www.offsec.com/labs/",
+              "text": "Play 免費（50 多台 Linux 機器，每次 3 小時）；Practice 每月 19 美元或每年 199 美元，含退役的 OSCP+ 考試機器。"
+            }
+          ]
+        },
+        {
+          "id": "res-defense",
+          "nav": "防禦",
+          "title": "防禦：CCNA Cybersecurity → CySA+",
+          "lists": [
+            {
+              "title": "課程與練習平台",
+              "items": [
+                {
+                  "tags": [
+                    "off"
+                  ],
+                  "name": "Cisco CCNA Cybersecurity 官方頁",
+                  "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/associate/index.html",
+                  "text": "Networking Academy 免費課程，以及 Cisco U. 的 CBROPS 學習路徑（含實作 lab）。"
+                },
+                {
+                  "tags": [
+                    "free",
+                    "paid"
+                  ],
+                  "name": "TryHackMe SOC Level 1",
+                  "url": "https://tryhackme.com/pricing",
+                  "text": "藍隊監控、偵測與事件回應入門路徑。"
+                },
+                {
+                  "tags": [
+                    "free",
+                    "paid"
+                  ],
+                  "name": "Hack The Box Academy SOC Analyst",
+                  "url": "https://academy.hackthebox.com/",
+                  "text": "SOC 分析師職涯路徑。"
+                }
+              ]
+            }
+          ],
+          "practice": [
+            {
+              "tags": [
+                "off"
+              ],
+              "text": "Cisco U. 的 CBROPS 自學課程附官方模擬考（是否免費，官網沒寫），入口在上面的 Cisco 官方頁。"
+            },
+            {
+              "tags": [
+                "free",
+                "off"
+              ],
+              "name": "CompTIA CySA+ V4 樣題",
+              "url": "https://www.comptia.org/en/certifications/cybersecurity-analyst/v4/practice-questions/",
+              "text": "10 題附解答，對應新版 CS0-004。"
+            }
+          ]
+        },
+        {
+          "id": "res-mgmt",
+          "nav": "管理",
+          "title": "管理：CISSP → CISM",
+          "lists": [
+            {
+              "title": "教材與課程",
+              "items": [
+                {
+                  "tags": [
+                    "off"
+                  ],
+                  "name": "ISC2 CISSP 自學資源",
+                  "url": "https://www.isc2.org/certifications/cissp/cissp-self-study-resources",
+                  "text": "考試大綱、官方線上自學課程（付費）與免費互動式單字卡。"
+                },
+                {
+                  "tags": [
+                    "paid",
+                    "off"
+                  ],
+                  "name": "ISACA CISM Review Manual",
+                  "url": "https://www.isaca.org/store/items/cism_rm_c",
+                  "text": "官方複習手冊電子書，版次與價格見商店頁。"
+                }
+              ]
+            }
+          ],
+          "practice": [
+            {
+              "tags": [
+                "paid",
+                "off"
+              ],
+              "name": "ISACA CISM 題庫（QAE Database）",
+              "url": "https://www.isaca.org/store/items/cism_qae_c",
+              "text": "1,200 多題附解析，ISACA 官方出的練習題。"
+            },
+            {
+              "tags": [
+                "free",
+                "off"
+              ],
+              "text": "CISSP 的官方免費練習是上面 ISC2 頁的單字卡；ISC2 自學資源頁沒有列出官方模擬考。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
