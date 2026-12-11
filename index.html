@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資安證照路線圖</title>
+<meta name="description" content="一份依難度排序的國際資安證照路線圖，從 Security+、CCNA 打底，再分應用程式安全、攻擊、防禦、管理四條分支。以顏色標示難度的路線圖、建議時程、證照總覽表、版本切換日期與資料來源。另有學習資源分頁，依證照列出官方教材、課程、實作環境、官方樣題與模擬考，並標示免費或付費；入門的網路基礎、Security+、CCNA 附建議讀書順序、子網路切割練習、Packet Tracer 與 Wireshark 等免費工具。類似學習路徑、證照地圖、讀書資源或考古題替代。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference people come back to, dense but calm
+   IDEA a weather chart: difficulty is temperature, from cool blue to hot red
+   PICTURE route map: shared trunk, then four branches of stations coloured by difficulty
+   COLOUR navy ground in both themes; scale blue, teal, yellow, orange, red
+   TYPE Red Hat Display 800 + Red Hat Text, Noto Sans TC for Chinese
+   LAYOUT title and lead across the top, route map full width under it; on a phone, lanes stack */
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#2a3870;--ink:#eef1ff;--soft:#b6bfe6;--d1:#3b4fd8;--d2:#4fc1c6;--d25:#a3d496;--d3:#f7e463;--d4:#f39a3d;--d5:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--d2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--d3);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display","Noto Sans TC",sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:17px;color:var(--soft);margin-top:14px;max-width:62ch}
+.meta{font-size:14px;color:var(--soft);margin-top:10px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{border-color:var(--d2)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.map{margin-top:28px;display:grid;gap:12px}
+.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:12px;background:var(--panel)}
+.lane.you{outline:2px solid var(--d3)}
+.lane-name{font-weight:700;font-size:15px}
+.lane-name small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.tag{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;background:var(--d3);color:#1b1a05;border-radius:6px;padding:1px 8px}
+.stops{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.stop{border-radius:10px;padding:9px 12px;min-width:140px;color:#0b1433}
+.stop b{display:block;font-size:15px;line-height:1.25}
+.stop span{font-size:13px;white-space:nowrap}
+.arrow{color:var(--soft);font-size:18px}
+.d1{background:var(--d1);color:#fff}.d2{background:var(--d2)}.d25{background:var(--d25)}.d3{background:var(--d3)}.d4{background:var(--d4)}.d5{background:var(--d5);color:#fff}
+.self{background:none;border:2px dashed var(--d2);color:var(--ink)}
+.fork{color:var(--soft);font-size:14px;padding-left:14px}
+.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:14px}
+.scale{height:12px;width:min(320px,100%);border-radius:6px;background:linear-gradient(90deg,var(--d1),var(--d2),var(--d3),var(--d4),var(--d5))}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plan li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.when{font-family:"Red Hat Display","Noto Sans TC",sans-serif;font-weight:800;font-size:20px;line-height:1.2}
+.plan b{font-size:17px}
+.plan p{margin:4px 0 0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 40px}
+.card{background:var(--panel);border-radius:12px;padding:18px 20px}
+.card h3{margin-top:0}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500;font-size:14px}
+td.num{white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.note{font-size:14px;color:var(--soft)}
+.dates li{margin:6px 0}
+.src{columns:2 320px;padding-left:20px;font-size:14px}
+.src li{margin:4px 0;break-inside:avoid}
+.tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.tabs a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 18px;border:1px solid var(--line);border-radius:10px;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--d3);border-color:var(--d3);color:#1b1a05}
+[data-view=res]{display:none}
+body[data-show=res] [data-view=res]{display:block}
+body[data-show=res] nav[data-view=res]{display:flex}
+body[data-show=res] [data-view=map]{display:none}
+.why{border-left:4px solid var(--d4);background:var(--panel);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}
+.why h3{margin-top:0}
+.why p{margin:0;color:var(--soft)}
+.legend2{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.res .card.you{outline:2px solid var(--d3)}
+.res h4{font-size:14px;color:var(--soft);font-weight:500;margin:14px 0 4px}
+.res ul{list-style:none;padding:0;margin:0}
+.res li{margin:8px 0}
+.qa{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:2px 14px 6px}
+.qa h4{color:var(--d3);font-weight:700}
+.b{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;border-radius:5px;padding:0 6px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.b.free{background:var(--d2);color:#0b1433}
+.b.paid{background:var(--d4);color:#0b1433}
+.b.off{border:1px solid var(--soft);color:var(--soft);padding:0 5px}
+.res .card.wide{grid-column:1/-1}
+.group{font-size:22px;margin:30px 0 4px}
+.start{background:#0b1433;border-radius:8px;padding:10px 14px;max-width:none}
+.steps{margin:4px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:600px){
+.lane{grid-template-columns:minmax(0,1fr)}
+.plan li{grid-template-columns:minmax(0,1fr);gap:4px}
+.stop{min-width:0;flex:1 1 140px}
+.arrow{display:none}
+table{font-size:13px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}
+.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>資安證照路線圖</h1>
+<p class="lead">給 Java 開發者、網路知識還在 IP 與 VPN 程度的人：先用約 8 個月拿下 Security+ 與 CCNA，再走最能用上開發背景的應用程式安全分支。每張證照都有國際公信力，顏色代表難度。</p>
+<p class="meta">最後更新：2026 年 12 月 11 日。考試版本與價格會變動，這頁會持續更新。</p>
+<nav class="tabs" aria-label="分頁"><a href="#roadmap" data-tab="map">路線圖</a><a href="#resources" data-tab="res">學習資源</a></nav>
+
+<div id="roadmap" data-view="map">
+
+<div class="map" role="img" aria-label="路線圖：共同基礎之後分成應用程式安全、攻擊、防禦、管理四條分支">
+<div class="lane">
+<div class="lane-name">共同基礎<small>約 8 個月</small></div>
+<div class="stops">
+<div class="stop self"><b>網路基礎自學</b><span>Network+ 範圍，不必考 · 4–6 週</span></div><span class="arrow" aria-hidden="true">→</span>
+<div class="stop d25"><b>Security+</b><span>★★½ · 2 個月</span></div><span class="arrow" aria-hidden="true">→</span>
+<div class="stop d3"><b>CCNA</b><span>★★★ · 4–5 個月</span></div>
+</div>
+</div>
+<div class="fork">↓ 拿到 CCNA 後選一條分支</div>
+<div class="lane you">
+<div class="lane-name">應用程式安全<small>寫程式的人最有優勢</small><span class="tag">最適合你</span></div>
+<div class="stops">
+<div class="stop d4"><b>BSCP</b><span>★★★★ · 2–3 個月</span></div><span class="arrow" aria-hidden="true">→</span>
+<div class="stop d5"><b>OSWE</b><span>★★★★★ · 4–6 個月</span></div><span class="arrow" aria-hidden="true">→</span>
+<div class="stop d4"><b>CSSLP</b><span>★★★★ · 需 4 年經驗</span></div>
+</div>
+</div>
+<div class="lane">
+<div class="lane-name">攻擊<small>滲透測試</small></div>
+<div class="stops">
+<div class="stop d3"><b>PenTest+</b><span>★★★ · 2–3 個月</span></div><span class="arrow" aria-hidden="true">→</span>
+<div class="stop d5"><b>OSCP+</b><span>★★★★★ · 4–8 個月</span></div>
+</div>
+</div>
+<div class="lane">
+<div class="lane-name">防禦<small>SOC 分析</small></div>
+<div class="stops">
+<div class="stop d3"><b>CCNA Cybersecurity</b><span>★★★ · 2–3 個月</span></div><span class="arrow" aria-hidden="true">→</span>
+<div class="stop d4"><b>CySA+</b><span>★★★★ · 2–3 個月</span></div>
+</div>
+</div>
+<div class="lane">
+<div class="lane-name">管理<small>治理與稽核</small></div>
+<div class="stops">
+<div class="stop d4"><b>CISSP</b><span>★★★★ · 需 5 年經驗</span></div><span class="arrow" aria-hidden="true">→</span>
+<div class="stop d4"><b>CISM</b><span>★★★★ · 需 5 年經驗</span></div>
+</div>
+</div>
+</div>
+<div class="legend"><span>難度低</span><span class="scale"></span><span>難度高</span><span>· 虛線框代表只要讀、不必考</span></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="章節" data-view="map">
+<a href="#plan">建議時程</a><a href="#overview">總覽表</a><a href="#base">共同基礎</a><a href="#appsec">應用程式安全</a><a href="#branches">其他分支</a><a href="#dates">版本切換日</a><a href="#taiwan">在台灣報考</a><a href="#sources">資料來源</a><a href="#log">更新紀錄</a>
+</nav>
+<nav class="nav" aria-label="學習資源章節" data-view="res">
+<a href="#res-why">為什麼沒有真題</a><a href="#res-net">網路基礎</a><a href="#res-secplus">Security+</a><a href="#res-ccna">CCNA</a><a href="#res-bscp">BSCP</a><a href="#res-oswe">OSWE</a><a href="#res-csslp">CSSLP</a><a href="#res-attack">攻擊</a><a href="#res-defense">防禦</a><a href="#res-mgmt">管理</a><a href="#log">更新紀錄</a>
+</nav>
+
+<main data-view="map">
+<section class="band" id="plan">
+<div class="wrap">
+<h2>建議時程：約 17 個月拿到應用安全的高階實作證照</h2>
+<p>以全職工作、每週讀 8 到 10 小時估算。時間是我的估計，你可以依進度調整。</p>
+<ol class="plan">
+<li><div class="when">第 1 個月</div><div><b>網路基礎自學（Network+ 範圍）</b><p>補子網路切割、路由與交換、DNS、DHCP、NAT。你已懂 IP 和 VPN，用免費影片或教材讀完即可，不必花 399 美元考 Network+。</p></div></li>
+<li><div class="when">第 2–3 個月</div><div><b>CompTIA Security+（SY0-801）</b><p>密碼學、身分驗證、網頁攻擊這些章節和你的開發經驗重疊，通常比純新手讀得快。</p></div></li>
+<li><div class="when">第 4–8 個月</div><div><b>Cisco CCNA（200-301 v2.0）</b><p>這是你最大的缺口，也是最花時間的一關。多做 Packet Tracer 或模擬器實作。2027 年 2 月 3 日起只考 v2.0，請直接用 v2.0 教材。</p></div></li>
+<li><div class="when">第 9–11 個月</div><div><b>Burp Suite Certified Practitioner（BSCP）</b><p>4 小時實作，攻破兩個刻意留有弱點的網頁應用。先把 PortSwigger 免費的 Web Security Academy 練習題做完。</p></div></li>
+<li><div class="when">第 12–17 個月</div><div><b>OffSec OSWE（WEB-300）</b><p>白箱測試：讀原始碼找出弱點並寫出攻擊程式，課程涵蓋 Java。這是最能發揮你開發背景的高階證照。</p></div></li>
+<li><div class="when">年資滿 4 年</div><div><b>ISC2 CSSLP</b><p>證明你懂安全軟體開發生命週期。你的開發年資是否能計入，要看工作內容是否落在 CSSLP 的八大領域，由 ISC2 審核。經驗不足可以先考，再用 5 年補足。</p></div></li>
+</ol>
+<p class="note">想更快轉做應用程式安全的話，可以把 CCNA 移到 BSCP 之後，先用開發背景拿到應用安全證照。</p>
+</div>
+</section>
+
+<section class="band" id="overview">
+<div class="wrap">
+<h2>證照總覽</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>證照（考試代碼）</th><th>分支</th><th>難度</th><th>準備時間（估計）</th><th>考試費（USD）</th><th>經驗門檻</th></tr></thead>
+<tbody>
+<tr><td><span class="dot d25"></span>CompTIA Security+（SY0-801）</td><td>共同基礎</td><td>★★½</td><td>2 個月</td><td class="num">439</td><td>建議 2 年，非強制</td></tr>
+<tr><td><span class="dot d3"></span>Cisco CCNA（200-301）</td><td>共同基礎</td><td>★★★</td><td>4–5 個月</td><td class="num">300</td><td>無</td></tr>
+<tr><td><span class="dot d4"></span>PortSwigger BSCP</td><td>應用程式安全</td><td>★★★★</td><td>2–3 個月</td><td>見官網，需 Burp Suite Professional 訂閱</td><td>無</td></tr>
+<tr><td><span class="dot d5"></span>OffSec OSWE（WEB-300）</td><td>應用程式安全</td><td>★★★★★</td><td>4–6 個月</td><td class="num">1,499 起（課程含一次考試）</td><td>無，建議先有滲透測試基礎</td></tr>
+<tr><td><span class="dot d4"></span>ISC2 CSSLP</td><td>應用程式安全</td><td>★★★★</td><td>2–3 個月</td><td class="num">599</td><td>4 年，可先考</td></tr>
+<tr><td><span class="dot d3"></span>CompTIA PenTest+（PT0-003）</td><td>攻擊</td><td>★★★</td><td>2–3 個月</td><td class="num">439</td><td>建議 3–4 年，非強制</td></tr>
+<tr><td><span class="dot d5"></span>OffSec OSCP+（PEN-200）</td><td>攻擊</td><td>★★★★★</td><td>4–8 個月</td><td class="num">1,699 單考</td><td>無</td></tr>
+<tr><td><span class="dot d3"></span>CCNA Cybersecurity（200-201 CBROPS）</td><td>防禦</td><td>★★★</td><td>2–3 個月</td><td class="num">300</td><td>無</td></tr>
+<tr><td><span class="dot d4"></span>CompTIA CySA+（CS0-004）</td><td>防禦</td><td>★★★★</td><td>2–3 個月</td><td class="num">439</td><td>建議約 4 年，非強制</td></tr>
+<tr><td><span class="dot d4"></span>ISC2 CISSP</td><td>管理</td><td>★★★★</td><td>3–6 個月</td><td class="num">749</td><td>5 年，可先考</td></tr>
+<tr><td><span class="dot d4"></span>ISACA CISM</td><td>管理</td><td>★★★★</td><td>2–4 個月</td><td class="num">575 會員／760 非會員</td><td>5 年，其中 3 年管理</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">CompTIA 價格是官方定價，取自 2026 年 11 月更新的第三方整理；ISACA 官網查詢時正在維護，CISM 資料來自第三方整理，報名前請再核對。難度與準備時間是我的估計。</p>
+</div>
+</section>
+
+<section class="band" id="base">
+<div class="wrap">
+<h2>共同基礎：先補網路，再拿兩張最常被要求的證照</h2>
+<div class="cols">
+<div class="card"><h3>網路基礎自學，不考 Network+</h3>
+<p>Network+（N10-009，定價 399 美元）的內容幾乎都包含在 CCNA 裡。你已有 IT 工作背景，讀完它的範圍就好，把錢和時間留給 CCNA。</p>
+<p class="note">若你想要一張證照先建立信心，Network+ 仍是合理選擇，官方預估 2027 年改版。</p></div>
+<div class="card"><h3>CompTIA Security+（SY0-801）</h3>
+<ul><li>2026 年 11 月 17 日上市，舊版 SY0-701 英文版 2027 年 6 月 11 日退場。</li>
+<li>最多 90 題、90 分鐘，750 分（滿分 900）及格。</li>
+<li>國際上最通行的入門資安證照，很多企業徵才直接指名。</li></ul></div>
+<div class="card"><h3>Cisco CCNA（200-301）</h3>
+<ul><li>v1.1 最後應考日 2027 年 2 月 2 日，v2.0 從 2 月 3 日開始，代碼不變。</li>
+<li>v2.0 新增占 10% 的「AI 與網路維運管理」，並加重排錯情境題，120 分鐘。</li>
+<li>考試費 300 美元，沒有先修要求。</li></ul></div>
+</div>
+<p class="note" style="margin-top:16px">ISC2 CC（199 美元）是更簡單的入門證照，你已有 IT 背景，可以跳過。</p>
+</div>
+</section>
+
+<section class="band" id="appsec">
+<div class="wrap">
+<h2>應用程式安全：讓 Java 經驗變成優勢</h2>
+<p>應用安全工程師要讀程式碼、找弱點、教開發團隊修。這些工作本來就是你的日常，所以這條分支起步最快，也最少被網路基礎卡住。</p>
+<div class="cols">
+<div class="card"><h3>BSCP</h3>
+<ul><li>Burp Suite 開發商 PortSwigger 的實作考試，4 小時內攻破兩個網頁應用。</li>
+<li>要有有效的 Burp Suite Professional 訂閱才能考，考試費請見官網。</li>
+<li>先做 Web Security Academy 練習題，是業界公認的網頁滲透入門標準。</li></ul></div>
+<div class="card"><h3>OffSec OSWE（WEB-300）</h3>
+<ul><li>48 小時監考實作，白箱審查原始碼並寫出攻擊程式，課程涵蓋 JavaScript、PHP、Java、C#。</li>
+<li>課程加一次考試 90 天特價 1,499 美元；Learn One 年訂閱含兩次考試，特價 2,199 美元，會自動續訂。</li>
+<li>官方建議先有 PEN-200（OSCP+）程度，實務上 BSCP 加上開發背景也能銜接。</li></ul></div>
+<div class="card"><h3>ISC2 CSSLP</h3>
+<ul><li>證明你能把安全落實在軟體開發生命週期，偏向資深工程師或安全架構師。</li>
+<li>考試費 599 美元；需 4 年相關經驗，資訊相關學位可抵 1 年。</li>
+<li>可以先考過成為 Associate of ISC2，再用 5 年補足經驗。</li></ul></div>
+</div>
+<p class="note" style="margin-top:16px">OffSec 另有入門的 OSWA（WEB-200，24 小時實作），可當 BSCP 的替代或補充。</p>
+</div>
+</section>
+
+<section class="band" id="branches">
+<div class="wrap">
+<h2>其他三條分支</h2>
+<div class="cols">
+<div class="card"><h3>攻擊：PenTest+ → OSCP+</h3>
+<ul><li>PenTest+（PT0-003）：最多 90 題、165 分鐘，750 分及格，當作滲透測試理論篇。</li>
+<li>OSCP+：24 小時實作，3 台獨立機器加 1 組 AD 環境；效期 3 年，原 OSCP 不過期。</li>
+<li>想做全方位滲透測試而不只網頁，選這條。</li></ul></div>
+<div class="card"><h3>防禦：CCNA Cybersecurity → CySA+</h3>
+<ul><li>CCNA Cybersecurity 原名 CyberOps Associate，2026 年 2 月改名，考試仍是 200-201 CBROPS v1.2。</li>
+<li>CySA+（CS0-004）2026 年 6 月 23 日上市，最多 85 題、165 分鐘；舊版 CS0-003 英文版 2026 年 12 月 22 日退場。</li></ul></div>
+<div class="card"><h3>管理：CISSP → CISM</h3>
+<ul><li>CISSP：八大領域中至少兩項、合計 5 年經驗；學位或核准證照可抵 1 年，ISC2 在 2026 年 4 月 1 日更新了抵免清單。可先考，再用 6 年補經驗。</li>
+<li>CISM：申請前 10 年內 5 年資安經驗，其中 3 年管理；可先考，5 年內補足。</li></ul></div>
+<div class="card"><h3>其他常見選項</h3>
+<ul><li>EC-Council CEH v13：125 題、4 小時選擇題。人資常列，但實作成分不如 OSCP+，自學報考需 2 年經驗。</li>
+<li>GIAC（如 GSEC、GCIH）：評價高，不含 SANS 課程單考 999 美元。</li>
+<li>CompTIA SecurityX：偏技術的高階選項，定價 544 美元。</li>
+<li>ISC2 SSCP：249 美元，管理分支的過渡證照。</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="dates">
+<div class="wrap">
+<h2>版本切換日</h2>
+<ul class="dates">
+<li><b>2026 年 12 月 22 日：</b>CySA+ CS0-003 英文版退場。</li>
+<li><b>2027 年 2 月 3 日：</b>CCNA 改考 v2.0。</li>
+<li><b>2027 年 6 月 11 日：</b>Security+ SY0-701 英文版退場，之後只有 SY0-801。</li>
+<li><b>2027 年（官方預估）：</b>Network+ N10-009 改版。</li>
+</ul>
+<p class="note">買考券前，請確認教材對應的版本。</p>
+</div>
+</section>
+
+<section class="band" id="taiwan">
+<div class="wrap">
+<h2>在台灣報考</h2>
+<ul class="dates">
+<li>CompTIA 與 ISC2 透過 Pearson VUE 報名，Cisco 也使用 Pearson VUE；ISACA 的 CISM 由 PSI 報名；OffSec 與 PortSwigger 是線上監考。</li>
+<li>以上是美國定價，ISC2 表示費用與稅金依應考地點而定，以結帳頁為準。</li>
+<li>官方列出的考試語言沒有中文，建議直接用英文教材準備。</li>
+<li>CompTIA 考券常有第三方折扣，OffSec 也常有限時特價；只向官方商店或官方認可的合作夥伴購買。</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>資料來源</h2>
+<p class="note">以下頁面於 2026 年 12 月查閱。</p>
+<ul class="src">
+<li><a href="https://www.comptia.org/en/certifications/security/v8/">CompTIA Security+ V8</a></li>
+<li><a href="https://www.comptia.org/en/certifications/security/v7/">CompTIA Security+ V7（退場日）</a></li>
+<li><a href="https://www.comptia.org/en-em/certifications/network/">CompTIA Network+</a></li>
+<li><a href="https://www.comptia.org/en/certifications/cybersecurity-analyst/v4/">CompTIA CySA+ V4</a></li>
+<li><a href="https://www.comptia.org/en/certifications/cybersecurity-analyst/v3/">CompTIA CySA+ V3（退場日）</a></li>
+<li><a href="https://www.comptia.org/en/certifications/pentest/">CompTIA PenTest+</a></li>
+<li><a href="https://app.stationx.net/articles/comptia-certifications-cost">StationX：CompTIA 定價整理</a></li>
+<li><a href="https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html">Cisco 200-301 CCNA</a></li>
+<li><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">Cisco CCNA v2.0 考試大綱</a></li>
+<li><a href="https://www.cbtnuggets.com/blog/ccna-2-0-what-s-new-and-how-to-prepare">CBT Nuggets：CCNA 2.0 切換日</a></li>
+<li><a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/associate/exams-and-training.html">Cisco Cybersecurity Associate（200-201）</a></li>
+<li><a href="https://blogs.cisco.com/?p=473181">Cisco Blog：改名 CCNA Cybersecurity</a></li>
+<li><a href="https://www.isc2.org/Register-For-Exam/ISC2-Exam-Pricing">ISC2 考試價格</a></li>
+<li><a href="https://www.isc2.org/landing/cissp-one-constant">ISC2 CISSP 資格</a></li>
+<li><a href="https://www.isc2.org/insights/2026/05/cissp-experiene-waiver-updates">ISC2 CISSP 經驗抵免更新</a></li>
+<li><a href="https://www.isc2.org/certifications/csslp/experience-requirements">ISC2 CSSLP 經驗要求</a></li>
+<li><a href="https://www.offsec.com/pwk-oscp">OffSec PEN-200／OSCP+</a></li>
+<li><a href="https://www.offsec.com/awae-oswe">OffSec WEB-300／OSWE</a></li>
+<li><a href="https://www.offsec.com/web200-oswa/">OffSec WEB-200／OSWA</a></li>
+<li><a href="https://portswigger.net/web-security/certification/how-it-works">PortSwigger BSCP 考試說明</a></li>
+<li><a href="https://www.infosecinstitute.com/resources/cism/cism-certification-cost-requirements/">Infosec Institute：CISM 費用與資格</a></li>
+<li><a href="https://open-exam-prep.com/study-guides/cism/cism-orientation-and-2026-exam-facts/registration-scheduling-and-fees">CISM 報名與費用整理</a></li>
+<li><a href="https://iclass.eccouncil.org/our-courses/certified-ethical-hacker-ceh/">EC-Council CEH v13</a></li>
+<li><a href="https://infosecinstitute.com/resources/ceh/the-ceh-exam-application-process-rules-and-eligibility/">Infosec Institute：CEH 報考資格</a></li>
+<li><a href="https://www.giac.org/pricing/">GIAC 考試價格</a></li>
+</ul>
+</div>
+</section>
+</main>
+
+<section class="band" id="resources" data-view="res">
+<div class="wrap">
+<h2>學習資源</h2>
+<p>依路線圖上的每張證照整理官方教材、課程與書、實作環境，以及樣題與模擬考。每一項都標出免費或付費，連結都在 2026 年 12 月 11 日從官方或出版方頁面確認過。</p>
+<div class="why" id="res-why">
+<h3>為什麼沒有歷屆真題</h3>
+<p>這些考試都要求考生簽署保密協議，網路上流傳的「真題」或外洩題庫違反協議，被查到可能被撤銷證照或禁考。所以每張證照改列官方樣題、官方模擬考與業界常用的模擬題庫，這些最接近正式考試的題型與難度。</p>
+</div>
+<p class="legend2"><span class="b free">免費</span><span class="b paid">付費</span><span class="b off">官方</span> 價格以美元計，會變動，購買前請看官網。</p>
+<h3 class="group">入門三關：資源最多，也最先用到</h3>
+<p class="note">這三關是你接下來 8 個月的主力，所以每張都附上建議讀書順序，以及影片、書、實作、社群和模擬考的完整選項。後面的進階證照市場小、資源少，只列精選。</p>
+<div class="cols res">
+
+<div class="card wide" id="res-net"><h3>網路基礎自學（第 1 個月）</h3>
+<p class="start"><b>從哪裡開始：</b>你已經懂 IP 和 VPN，缺的是子網路切割和「封包實際長什麼樣子」。最好的起點是用 Wireshark 抓你自己 Java 服務的 HTTP、DNS、TLS 流量，把課本上的協定和你每天寫的程式對起來。</p>
+<h4>建議讀書順序</h4>
+<ol class="steps">
+<li>看 Professor Messer 的 Network+ 影片，先挑 OSI 模型、TCP 與 UDP、DNS、DHCP、NAT、子網路這幾章。</li>
+<li>每天花 15 分鐘練子網路切割：先看 Subnetting Mastery 影片學方法，再用 SubnetIPv4.com 出題練到不用想。</li>
+<li>裝 Wireshark，抓自己程式的連線，對照影片裡的協定欄位。</li>
+<li>裝 Packet Tracer，接出第一個有兩台交換器、一台路由器的小網路。</li>
+<li>做 CompTIA Network+ 官方樣題，確認沒有漏洞再進 Security+。</li>
+</ol>
+<div class="sub">
+<div><h4>影片與互動課程</h4>
+<ul><li><span class="b free">免費</span><a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/">Professor Messer Network+ N10-009 影片課</a>：87 支影片全部免費，筆記另售。</li>
+<li><span class="b free">免費</span><a href="https://www.practicalnetworking.net/series/subnetting/subnetting/">Practical Networking：Subnetting Mastery</a>：7 集子網路切割影片，從零講到會算。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.netacad.com/courses/networking-basics">Cisco Networking Academy：Networking Basics</a>：Cisco 官方的免費線上入門課，也是之後 CCNA 課程的前一階。</li>
+<li><a href="https://tryhackme.com/path/outline/presecurity">TryHackMe Pre Security 學習路徑</a>：約 19 小時、31 個實作 lab，涵蓋網路、網頁運作和 Linux。需註冊，頁面沒寫是否全部免費。</li></ul></div>
+<div><h4>工具與練習</h4>
+<ul><li><span class="b free">免費</span><a href="https://subnetipv4.com/">SubnetIPv4.com</a>：隨機出子網路題目，算網路位址、第一台和最後一台主機、廣播位址。</li>
+<li><a href="https://subnettingpractice.com/">SubnettingPractice.com</a>：文字題、圖解題、IPv6 與二進位換算練習，附計算機可對答案。</li>
+<li><span class="b free">免費</span><a href="https://www.wireshark.org/">Wireshark</a>：開源的封包分析工具，抓自己程式的流量來學協定。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.netacad.com/cisco-packet-tracer">Cisco Packet Tracer</a>：網路模擬器，之後準備 CCNA 也會一直用到。</li></ul></div>
+</div>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.comptia.org/en/certifications/network/practice-questions/">CompTIA Network+ V9 樣題</a>：10 題附解答，用來檢查自學有沒有漏洞。</li></ul></div>
+</div>
+
+<div class="card wide" id="res-secplus"><h3>CompTIA Security+（第 2–3 個月）</h3>
+<p class="start"><b>從哪裡開始：</b>密碼學、身分驗證、注入與 XSS 這些章節和你的開發經驗重疊，可以讀快一點。把時間留給開發者比較陌生的治理、風險管理、合規和事件回應。</p>
+<h4>建議讀書順序</h4>
+<ol class="steps">
+<li>先做 CompTIA 的 V8 官方樣題當作前測，找出自己的弱項。</li>
+<li>把 Professor Messer 的 SY0-801 免費影片看完一輪，弱項章節看兩次。</li>
+<li>選一本教材補細節：Sybex 學習指南或 CompTIA 官方 CertMaster 電子書擇一。</li>
+<li>每月參加一次 Messer 的免費線上讀書會，把不懂的地方問掉。</li>
+<li>最後 2 到 3 週刷模擬題庫，分數穩定在 85% 左右再報名（這是常見的經驗值，不是官方標準）。</li>
+</ol>
+<div class="sub">
+<div><h4>影片與教材</h4>
+<ul><li><span class="b free">免費</span><a href="https://www.professormesser.com/sy0-801-certification-course/">Professor Messer SY0-801 課程頁</a>：新版 V8 影片課，頁面標示 100% 免費；筆記與模擬考是付費的 Success Bundle。</li>
+<li><span class="b free">免費</span><a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/">Professor Messer SY0-701 影片課</a>：舊版 V7，V8 影片看不懂時可以當補充。</li>
+<li><span class="b paid">付費</span><span class="b off">官方</span><a href="https://www.comptia.org/en/certifications/security/v8/">CompTIA Security+ V8 官方頁</a>：官方 CertMaster 電子書、實作 Labs 與題庫從這裡選購，可以單買也有組合。</li>
+<li><span class="b paid">付費</span>Sybex《CompTIA Security+ Study Guide: Exam SY0-801》：Chapple 等人著，Wiley 2026 年 11 月出版，是最常見的 Security+ 自學書。</li></ul></div>
+<div><h4>實作與社群</h4>
+<ul><li><a href="https://tryhackme.com/path/outline/presecurity">TryHackMe Pre Security 學習路徑</a>：沒做過的話，用它的攻擊與防禦、網頁運作章節補實際操作。</li>
+<li><span class="b free">免費</span><a href="https://www.professormesser.com/sy0-801-certification-course/">Professor Messer 讀書會與聊天室</a>：每月一次免費線上問答，會後有重播，另有 24 小時聊天室和每週小測驗。</li></ul></div>
+</div>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.comptia.org/en/certifications/security/v8/practice-questions/">CompTIA Security+ V8 樣題</a>：17 題附解答，對應你要考的 SY0-801，適合當前測。</li>
+<li><span class="b paid">付費</span><a href="https://www.diontraining.com/products/comptia-security-sy0-801-practice-exam-pack">Dion Training SY0-801 模擬考題庫</a>：29.99 美元，1,100 多題附解析，含實作題（PBQ）練習，可無限次重考，期限 12 個月。</li>
+<li><span class="b paid">付費</span><a href="https://www.professormesser.com/sy0-801-certification-course/">Professor Messer Security+ 模擬考</a>：SY0-801 版，包在 Success Bundle 裡，頁面沒列單價。</li></ul></div>
+</div>
+
+<div class="card wide" id="res-ccna"><h3>Cisco CCNA（第 4–8 個月）</h3>
+<p class="start"><b>從哪裡開始：</b>這是你最大的缺口，資源也最多，重點是多動手而不是背指令。注意 2027 年 2 月 3 日起只考 v2.0：Cisco Press 把現有的官方教科書第 2 版歸在 v1.1，作者 Wendell Odom 在部落格說對應 v2.0 的第 3 版預計 2026 年底到 2027 年初出版。所以我建議先用免費影片和 Packet Tracer 打底，等第 3 版出來再買書。</p>
+<h4>建議讀書順序</h4>
+<ol class="steps">
+<li>每天看 1 支 Jeremy's IT Lab 影片，當天做完對應的 Packet Tracer lab。</li>
+<li>同步用 Anki 單字卡背埠號、指令和各種預設值，每天 10 分鐘。</li>
+<li>子網路切割持續練，到 CCNA 階段要能心算。</li>
+<li>官方教科書第 3 版出版後，用它補細節，並做 Odom 部落格的設定練習。</li>
+<li>對照 v2.0 考試大綱，補新增的 AI 與網路維運章節。</li>
+<li>最後一個月做 Boson ExSim-Max 模擬考，看解析補弱點。</li>
+</ol>
+<div class="sub">
+<div><h4>影片與課程</h4>
+<ul><li><span class="b free">免費</span><span class="b paid">付費</span><a href="https://courses.jeremysitlab.com/p/ccna">Jeremy's IT Lab CCNA 課程</a>：最受推薦的免費 CCNA 影片，在 YouTube 免費看；69 美元完整版加上講義、Anki 單字卡與 Packet Tracer 實作檔。部分課程標示 v1.1。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.netacad.com/courses/ccna-introduction-networks">Cisco Networking Academy：CCNA Introduction to Networks</a>：官方 CCNA 三門課的第一門，下一門是 <a href="https://www.netacad.com/courses/ccna-switching-routing-wireless-essentials">Switching, Routing, and Wireless Essentials</a>。Cisco 官方頁寫明 Networking Academy 課程免費。</li>
+<li><span class="b off">官方</span><a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/exams-and-training.html">Cisco CCNA 考試與訓練頁</a>：Cisco U. 學習路徑（付費）、Cisco Learning Network 社群（免費）都從這裡進入。</li></ul>
+<h4>書</h4>
+<ul><li><span class="b paid">付費</span><a href="https://www.pearson.com/en-us/subject-catalog/p/ccna-200-301-official-cert-guide-library/P200000011294">CCNA 200-301 Official Cert Guide Library 第 2 版</a>：Cisco Press 官方教科書，電子書 66.99 美元，對應 v1.1。</li>
+<li><span class="b free">免費</span><a href="https://www.certskills.com/">CertSkills（Wendell Odom 的部落格）</a>：官方教科書作者的部落格，有 v2.0 改版說明、第 3 版出版消息，以及配合教科書的設定練習與子網路練習。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span><a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">CCNA v2.0 考試大綱</a>：任何教材都要拿來對照的清單。</li></ul></div>
+<div><h4>實作</h4>
+<ul><li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.netacad.com/cisco-packet-tracer">Cisco Packet Tracer</a>：大部分 CCNA 實作都能在這裡完成。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span><a href="https://developer.cisco.com/docs/modeling-labs/cml-free/">Cisco Modeling Labs Free</a>：跑真正的 Cisco 系統映像，免費版最多同時 5 台網路設備，需要 Cisco 帳號。Packet Tracer 不夠用時再裝。</li>
+<li><a href="https://www.certskills.com/">CertSkills 設定練習</a>：依教科書章節設計的 OSPF、IPv6、ACL、NAT 等設定題，模仿考試的實作題流程。</li>
+<li><a href="https://subnettingpractice.com/">SubnettingPractice.com</a>：CCNA 程度的子網路與 VLSM 題目。</li></ul></div>
+</div>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b paid">付費</span><a href="https://marketplace.boson.com/practice-exam/200-301-cisco-ccna-practice-exam">Boson ExSim-Max for 200-301 CCNA</a>：4 回完整模擬考共 356 題，業界最常推薦的 CCNA 題庫。價格與是否已更新到 v2.0 頁面沒寫，買前請確認。</li>
+</ul></div>
+</div>
+
+</div>
+<h3 class="group">進階證照：精選</h3>
+<p class="note">走到這裡你已經知道怎麼自學，所以每張只列官方教材、最好的實作環境和模擬考。</p>
+<div class="cols res">
+
+<div class="card you" id="res-bscp"><h3>Burp Suite Certified Practitioner（BSCP）</h3>
+<h4>教材</h4>
+<ul><li><span class="b free">免費</span><span class="b off">官方</span><a href="https://portswigger.net/web-security">PortSwigger Web Security Academy</a>：官方寫明 100% 免費，註冊帳號可記錄進度。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span><a href="https://portswigger.net/web-security/learning-path">Web Security Academy 學習路徑</a>：30 多個主題、兩百多個實作 lab，照順序做。</li></ul>
+<h4>實作</h4>
+<ul><li><span class="b free">免費</span><a href="https://owasp.org/www-project-webgoat/">OWASP WebGoat</a>：用 Java 寫的教學用弱點網站，你可以直接讀它的原始碼。</li>
+<li><span class="b free">免費</span><a href="https://owasp.org/www-project-juice-shop/">OWASP Juice Shop</a>：Node.js 與 Angular 寫的弱點網站，涵蓋 OWASP Top 10，有計分板。</li></ul>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b off">官方</span><a href="https://portswigger.net/web-security/certification/practice-exam">BSCP 官方模擬考</a>：2 小時、題型和正式考試相同，可無限次重考，需登入 PortSwigger 帳號。官方建議先把 Practitioner 等級的 lab 不看解答做完。</li></ul></div>
+<p class="note">正式考試要有 Burp Suite Professional 訂閱，模擬考時也建議用 Pro 版練。</p>
+</div>
+
+<div class="card you" id="res-oswe"><h3>OffSec OSWE</h3>
+<h4>課程</h4>
+<ul><li><span class="b paid">付費</span><span class="b off">官方</span><a href="https://www.offsec.com/courses/web-300/">OffSec WEB-300</a>：含實作 lab 與 20 個 Challenge Lab。課程加一次考試 90 天 1,499 美元；Learn One 一年含兩次考試 2,199 美元，會自動續訂。</li>
+<li><span class="b paid">付費</span><span class="b off">官方</span><a href="https://www.offsec.com/courses/web-200/">OffSec WEB-200（OSWA）</a>：較入門的黑箱網頁測試課，有 9 個 Challenge Lab，可以當 BSCP 和 OSWE 之間的過渡。</li></ul>
+<h4>實作</h4>
+<ul><li><span class="b free">免費</span><a href="https://owasp.org/www-project-webgoat/">OWASP WebGoat</a>：開源的 Java 弱點網站，適合練習 OSWE 要求的白箱讀碼。</li></ul>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b paid">付費</span><span class="b off">官方</span>OffSec 沒有公開的 OSWE 模擬考，WEB-300 的 20 個 Challenge Lab 是官方用來準備考試的練習。</li></ul></div>
+</div>
+
+<div class="card you" id="res-csslp"><h3>ISC2 CSSLP</h3>
+<h4>教材與課程</h4>
+<ul><li><span class="b off">官方</span><a href="https://www.isc2.org/certifications/csslp/csslp-self-study-resources">ISC2 CSSLP 自學資源</a>：考試大綱、官方線上自學課程（付費），以及免費的互動式單字卡。</li>
+<li><span class="b free">免費</span><a href="https://csrc.nist.gov/projects/ssdf">NIST 安全軟體開發框架（SSDF，SP 800-218）</a>：美國政府的安全開發實務標準，和 CSSLP 的開發生命週期觀念高度重疊。</li></ul>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b free">免費</span><span class="b off">官方</span>ISC2 自學資源頁沒有列出 CSSLP 模擬考，官方的免費練習是上面那頁的單字卡。</li></ul></div>
+</div>
+
+<div class="card" id="res-attack"><h3>攻擊：PenTest+ → OSCP+</h3>
+<h4>課程與練習平台</h4>
+<ul><li><span class="b paid">付費</span><span class="b off">官方</span><a href="https://www.offsec.com/courses/pen-200/">OffSec PEN-200</a>：OSCP+ 官方課程，含 9 個 Challenge Lab。</li>
+<li><span class="b free">免費</span><span class="b paid">付費</span><a href="https://tryhackme.com/pricing">TryHackMe</a>：有免費方案，Jr Penetration Tester 與 Offensive Pentesting 路徑需付費訂閱。</li>
+<li><span class="b free">免費</span><span class="b paid">付費</span><a href="https://academy.hackthebox.com/">Hack The Box Academy</a>：可免費註冊，Penetration Tester 職涯路徑偏實戰。</li></ul>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.comptia.org/en/certifications/pentest/practice-questions/">CompTIA PenTest+ V3 樣題</a>：10 題附解答。</li>
+<li><span class="b paid">付費</span><span class="b off">官方</span>PEN-200 裡有 3 個 Challenge Lab 刻意仿照 OSCP+ 考試環境，是最接近正式考試的練習。</li>
+<li><span class="b free">免費</span><span class="b paid">付費</span><span class="b off">官方</span><a href="https://www.offsec.com/labs/">OffSec Proving Grounds</a>：Play 免費（50 多台 Linux 機器，每次 3 小時）；Practice 每月 19 美元或每年 199 美元，含退役的 OSCP+ 考試機器。</li></ul></div>
+</div>
+
+<div class="card" id="res-defense"><h3>防禦：CCNA Cybersecurity → CySA+</h3>
+<h4>課程與練習平台</h4>
+<ul><li><span class="b off">官方</span><a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/cybersecurity/associate/index.html">Cisco CCNA Cybersecurity 官方頁</a>：Networking Academy 免費課程，以及 Cisco U. 的 CBROPS 學習路徑（含實作 lab）。</li>
+<li><span class="b free">免費</span><span class="b paid">付費</span><a href="https://tryhackme.com/pricing">TryHackMe SOC Level 1</a>：藍隊監控、偵測與事件回應入門路徑。</li>
+<li><span class="b free">免費</span><span class="b paid">付費</span><a href="https://academy.hackthebox.com/">Hack The Box Academy SOC Analyst</a>：SOC 分析師職涯路徑。</li></ul>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b off">官方</span>Cisco U. 的 CBROPS 自學課程附官方模擬考（是否免費，官網沒寫），入口在上面的 Cisco 官方頁。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span><a href="https://www.comptia.org/en/certifications/cybersecurity-analyst/v4/practice-questions/">CompTIA CySA+ V4 樣題</a>：10 題附解答，對應新版 CS0-004。</li></ul></div>
+</div>
+
+<div class="card" id="res-mgmt"><h3>管理：CISSP → CISM</h3>
+<h4>教材與課程</h4>
+<ul><li><span class="b off">官方</span><a href="https://www.isc2.org/certifications/cissp/cissp-self-study-resources">ISC2 CISSP 自學資源</a>：考試大綱、官方線上自學課程（付費）與免費互動式單字卡。</li>
+<li><span class="b paid">付費</span><span class="b off">官方</span><a href="https://www.isaca.org/store/items/cism_rm_c">ISACA CISM Review Manual</a>：官方複習手冊電子書，版次與價格見商店頁。</li></ul>
+<div class="qa"><h4>樣題與模擬考</h4>
+<ul><li><span class="b paid">付費</span><span class="b off">官方</span><a href="https://www.isaca.org/store/items/cism_qae_c">ISACA CISM 題庫（QAE Database）</a>：1,200 多題附解析，ISACA 官方出的練習題。</li>
+<li><span class="b free">免費</span><span class="b off">官方</span>CISSP 的官方免費練習是上面 ISC2 頁的單字卡；ISC2 自學資源頁沒有列出官方模擬考。</li></ul></div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<footer class="band" id="log">
+<div class="wrap">
+<h2>更新紀錄</h2>
+<ul class="dates">
+<li><b>2026 年 12 月 11 日：</b>擴充入門三關（網路基礎、Security+、CCNA）的學習資源：加上建議讀書順序、給 Java 開發者的起點建議，以及更多影片、書、免費實作、社群與模擬考；註明 CCNA 官方教科書 v2.0 版預計 2026 年底到 2027 年初出版。</li>
+<li><b>2026 年 12 月 11 日：</b>新增「學習資源」分頁：依證照列出官方教材、課程、實作環境，以及官方樣題與模擬考，標示免費或付費，並說明為什麼不提供歷屆真題。</li>
+<li><b>2026 年 12 月 11 日：</b>依 Java 開發背景調整起點：Network+ 改為自學不考、先 Security+ 再 CCNA，新增應用程式安全分支（BSCP、OSWE、CSSLP）。</li>
+<li><b>2026 年 12 月 11 日：</b>建立路線圖。</li>
+</ul>
+</div>
+</footer>
+<script>
+function route(){
+const h=decodeURIComponent(location.hash.slice(1));
+const el=h&&document.getElementById(h);const box=el&&el.closest('[data-view]');const v=box?box.dataset.view:(document.body.dataset.show||'map');
+document.body.dataset.show=v;
+for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+if(el)el.scrollIntoView();
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
